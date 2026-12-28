@@ -953,3 +953,10 @@ footer {
   .jobs.data td::before { content: none; }
   .jobs.data :is(th, td):is(:nth-child(2), :nth-child(n + 5)) { display: none; }
 }
+.tiers .price { margin: 0; font-size: clamp(3rem, 5vw, 4.25rem); }
+.tiers .price-sub { margin: 8px 0 18px; }
+.tiers p:last-child { color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+.tier-note { margin: 32px 0 0; max-width: 40rem; color: var(--soft); }
+@media (max-width: 860px) {
+  .jobs.keep td:first-child { overflow-wrap: normal; }
+}

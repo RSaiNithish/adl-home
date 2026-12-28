@@ -195,7 +195,8 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
     {
       input: "STARBUCKS", sent: "Brand", type: "Brand", confidence: "0.97",
       chain: [["Starbucks Corporation", "Public", "OQSJ1DU9TAOC51A47K68"]],
-      symbol: "SBUX", isin: "US8552441094", exchange: "Nasdaq"
+      symbol: "SBUX", isin: "US8552441094", exchange: "Nasdaq",
+      source: "https://finance.yahoo.com/quote/SBUX/"
     },
     {
       input: "KROGER", sent: "Company", type: "Company", confidence: "0.97",
