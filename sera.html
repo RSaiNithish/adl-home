@@ -161,9 +161,9 @@
       <table class="jobs">
         <thead><tr><th>Result</th><th>What it means</th><th>What you get</th></tr></thead>
         <tbody>
-          <tr><td data-label="Result">Matched, listed</td><td data-label="What it means">A listed company was found</td><td data-label="What you get">The full chain and the ticker</td></tr>
-          <tr><td data-label="Result">Matched, not listed</td><td data-label="What it means">The owner is known, but nothing in the chain is listed</td><td data-label="What you get">The chain, and no ticker</td></tr>
-          <tr><td data-label="Result">Ambiguous</td><td data-label="What it means">Several companies share the name</td><td data-label="What you get">Candidates, best first</td></tr>
+          <tr><td data-label="Result">Matched, listed</td><td data-label="What it means">A listed company was found</td><td data-label="What you get">The full chain and the ticker. Charged</td></tr>
+          <tr><td data-label="Result">Matched, not listed</td><td data-label="What it means">The owner is known, but nothing in the chain is listed</td><td data-label="What you get">The chain, and no ticker. Charged</td></tr>
+          <tr><td data-label="Result">Ambiguous</td><td data-label="What it means">Several companies share the name</td><td data-label="What you get">Candidates, best first. Charged once; settling it later is free</td></tr>
           <tr><td data-label="Result">Not found</td><td data-label="What it means">Nothing could be verified</td><td data-label="What you get">No answer and no charge</td></tr>
         </tbody>
       </table>
@@ -213,7 +213,8 @@
           <tr><td data-label="Your list">25,000 names</td><td data-label="Total">$5,250</td><td data-label="After $50 credit">$5,200</td></tr>
         </tbody>
       </table></div>
-      <p class="source">Examples are for a new customer, with every name new and found.</p>
+      <p class="aside">You pay for a name when SERA finds who is behind it, even if no company in the chain is listed, and when it returns a list of candidates for an ambiguous name. Names it can’t find and repeats are free.</p>
+      <p class="source">Examples are for a new customer, with every name new and charged.</p>
       <div class="actions"><a class="btn" href="#request">Request access</a></div>
     </section>
     <section class="wrap block" id="questions">
