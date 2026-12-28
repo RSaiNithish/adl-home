@@ -940,3 +940,16 @@ footer {
   .jobs.keep td { display: table-cell; width: auto; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); }
   .jobs.keep td::before { content: none; }
 }
+.demo-pick button { overflow-wrap: anywhere; }
+.demo-pick button span { flex: none; }
+.demo-answer .memo-verdict.unclear strong { color: var(--warn); }
+@media (max-width: 860px) {
+  .jobs.data { display: table; }
+  .jobs.data thead { display: table-header-group; }
+  .jobs.data tbody { display: table-row-group; }
+  .jobs.data tr { display: table-row; }
+  .jobs.data th { padding-right: 12px; }
+  .jobs.data td { display: table-cell; width: auto; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
+  .jobs.data td::before { content: none; }
+  .jobs.data :is(th, td):is(:nth-child(2), :nth-child(n + 5)) { display: none; }
+}

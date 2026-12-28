@@ -136,9 +136,10 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
 (function () {
   const app = document.getElementById("demo-app");
   if (!app) return;
+  // "sent" is what the visitor sees we sent; "type" is what SERA said it was.
   const answers = [
     {
-      input: "Ray-Ban", type: "Brand", confidence: "0.95",
+      input: "Ray-Ban", sent: "Brand", type: "Brand", confidence: "0.95",
       chain: [
         ["Luxottica Group S.p.A.", "Private", "549300I1NMOBS4B1LT88"],
         ["EssilorLuxottica Société anonyme", "Public", "549300M3VH1A3ER1TB49"]
@@ -147,12 +148,52 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       source: "https://www.essilorluxottica.com/en/group/history/"
     },
     {
-      input: "STARBUCKS", type: "Brand", confidence: "0.95",
+      input: "DELTA", sent: "Unclear name",
+      candidates: [
+        ["Delta Air Lines, Inc.", "DAL", "US2473617023", "New York Stock Exchange", "0.50"],
+        ["Delta Electronics, Inc.", "2308.TW", "TW0002308004", "Taiwan Stock Exchange", "0.25"],
+        ["Delta Faucet Company → Masco Corporation", "MAS", "US5745991068", "New York Stock Exchange", "0.15"],
+        ["Delta Galil Industries Ltd.", "DELG.TA", "", "Tel Aviv Stock Exchange", "0.10"]
+      ]
+    },
+    {
+      input: "CHIPOTLE 1234 AUSTIN TX", sent: "Card line", type: "Brand", confidence: "0.93",
+      chain: [["Chipotle Mexican Grill, Inc.", "Public"]],
+      symbol: "CMG", isin: "US1696561059", exchange: "New York Stock Exchange",
+      source: "https://finance.yahoo.com/quote/CMG/"
+    },
+    {
+      input: "https://www.zappos.com/womens-shoes", sent: "Web address", type: "Domain", confidence: "0.95",
+      chain: [
+        ["Zappos.com LLC", "Private"],
+        ["Amazon.com, Inc.", "Public", "ZXTILKJKG63JELOEG630"]
+      ],
+      symbol: "AMZN", isin: "US0231351067", exchange: "Nasdaq",
+      source: "https://www.zappos.com/c/about"
+    },
+    {
+      input: "Candy Crush Saga", sent: "Product", type: "Product", confidence: "0.93",
+      chain: [
+        ["King Digital Entertainment Limited", "Private"],
+        ["Activision Blizzard, Inc.", "Private"],
+        ["Microsoft Corporation", "Public"]
+      ],
+      symbol: "MSFT", isin: "US5949181045", exchange: "Nasdaq Global Select Market",
+      source: "https://en.wikipedia.org/wiki/King_(company)"
+    },
+    {
+      input: "AirPods", sent: "Product", type: "Product", confidence: "0.97",
+      chain: [["Apple Inc.", "Public", "HWUPKR0MPOU8FGXBT394"]],
+      symbol: "AAPL", isin: "US0378331005", exchange: "NASDAQ",
+      source: "https://www.nasdaq.com/market-activity/stocks/aapl"
+    },
+    {
+      input: "STARBUCKS", sent: "Brand", type: "Brand", confidence: "0.95",
       chain: [["Starbucks Corporation", "Public", "OQSJ1DU9TAOC51A47K68"]],
       symbol: "SBUX", isin: "US8552441094", exchange: "Nasdaq"
     },
     {
-      input: "KROGER", type: "Company", confidence: "0.93",
+      input: "KROGER", sent: "Company", type: "Company", confidence: "0.93",
       chain: [["The Kroger Co.", "Public", "6CPEOKI6OYJ13Q6O7870"]],
       symbol: "KR", isin: "US5010441013", exchange: "New York Stock Exchange"
     }
@@ -181,6 +222,21 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
     });
     const mast = el("header", "memo-mast");
     mast.append(el("span", "", "SERA"), el("span", "", "Saved answer"));
+    if (answer.candidates) {
+      const list = el("div", "demo-answer");
+      const head = el("div", "memo-verdict unclear");
+      head.append(el("p", "", answer.input), el("strong", "", "Ambiguous"),
+        el("p", "rule-id", answer.candidates.length + " candidates, best first"));
+      list.append(head);
+      answer.candidates.forEach(function (c) {
+        const item = row(c[0], c[4]);
+        item.firstChild.append(el("div", "sub", c.slice(1, 4).filter(Boolean).join(" · ")));
+        list.append(item);
+      });
+      list.append(el("p", "memo-foot", "SERA doesn’t pick one for you. The number is its confidence in each candidate."));
+      out.replaceChildren(mast, el("div", "memo-rules"), list);
+      return;
+    }
     const chain = el("ol");
     [[answer.input, answer.type]].concat(answer.chain).forEach(function (step, i) {
       const item = el("li");
@@ -196,7 +252,7 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
     result.append(verdict, row("Status", "ok"), row("ISIN", answer.isin), row("Exchange", answer.exchange),
       row("Confidence", answer.confidence));
     if (answer.source) {
-      const link = el("a", "", "essilorluxottica.com");
+      const link = el("a", "", new URL(answer.source).hostname.replace(/^www\./, ""));
       link.href = answer.source;
       result.append(row("Source", link));
     }
@@ -205,7 +261,7 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
   answers.forEach(function (answer) {
     const button = el("button", "", answer.input);
     button.type = "button";
-    button.append(el("span", "", answer.type));
+    button.append(el("span", "", answer.sent));
     button.addEventListener("click", function () { show(answer); });
     pick.append(button);
   });
