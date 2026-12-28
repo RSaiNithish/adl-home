@@ -157,6 +157,11 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       ]
     },
     {
+      input: "SNICKERS", sent: "Brand", type: "Brand", confidence: "0.95",
+      chain: [["Mars, Incorporated", "Private", "54930073HKEO6GZBSS03"]],
+      source: "https://en.wikipedia.org/wiki/Snickers"
+    },
+    {
       input: "CHIPOTLE 1234 AUSTIN TX", sent: "Card line", type: "Brand", confidence: "0.93",
       chain: [["Chipotle Mexican Grill, Inc.", "Public"]],
       symbol: "CMG", isin: "US1696561059", exchange: "New York Stock Exchange",
@@ -188,14 +193,15 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       source: "https://www.nasdaq.com/market-activity/stocks/aapl"
     },
     {
-      input: "STARBUCKS", sent: "Brand", type: "Brand", confidence: "0.95",
+      input: "STARBUCKS", sent: "Brand", type: "Brand", confidence: "0.97",
       chain: [["Starbucks Corporation", "Public", "OQSJ1DU9TAOC51A47K68"]],
       symbol: "SBUX", isin: "US8552441094", exchange: "Nasdaq"
     },
     {
-      input: "KROGER", sent: "Company", type: "Company", confidence: "0.93",
+      input: "KROGER", sent: "Company", type: "Company", confidence: "0.97",
       chain: [["The Kroger Co.", "Public", "6CPEOKI6OYJ13Q6O7870"]],
-      symbol: "KR", isin: "US5010441013", exchange: "New York Stock Exchange"
+      symbol: "KR", isin: "US5010441013", exchange: "New York Stock Exchange",
+      source: "https://finance.yahoo.com/quote/KR/"
     }
   ];
   const pick = app.querySelector(".demo-pick");
@@ -246,11 +252,12 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
     });
     const result = el("div", "demo-answer");
     result.style.setProperty("--i", answer.chain.length + 1);
-    const verdict = el("div", "memo-verdict");
-    verdict.append(el("p", "", "Listed company"), el("strong", "", answer.symbol),
-      el("p", "rule-id", answer.chain[answer.chain.length - 1][0]));
-    result.append(verdict, row("Status", "ok"), row("ISIN", answer.isin), row("Exchange", answer.exchange),
-      row("Confidence", answer.confidence));
+    const verdict = el("div", answer.symbol ? "memo-verdict" : "memo-verdict unclear");
+    verdict.append(el("p", "", "Listed company"), el("strong", "", answer.symbol || "Not listed"),
+      el("p", "rule-id", answer.symbol ? answer.chain[answer.chain.length - 1][0] : "No listed company in the chain, so no ticker"));
+    result.append(verdict, row("Status", "ok"));
+    if (answer.symbol) result.append(row("ISIN", answer.isin), row("Exchange", answer.exchange));
+    result.append(row("Confidence", answer.confidence));
     if (answer.source) {
       const link = el("a", "", new URL(answer.source).hostname.replace(/^www\./, ""));
       link.href = answer.source;
