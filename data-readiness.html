@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=0ce41f9214">
 </head>
 <body>
   <svg class="grain" aria-hidden="true">
@@ -164,7 +164,8 @@
             <input id="size" name="size" type="text" placeholder="3 years">
           </div>
         </div>
-        <button class="btn" type="submit">Request a report</button>
+        <button class="btn" type="submit" disabled>Request a report</button>
+        <noscript><p class="form-note">This form needs JavaScript. Please turn it on and reload the page.</p></noscript>
         <p class="form-note" id="form-message" role="status"></p>
       </form>
     </section>
@@ -178,6 +179,6 @@
     </div>
   </footer>
 
-  <script src="site.js"></script>
+  <script src="site.js?v=e1bcc02588" onerror="document.getElementById('form-message').textContent='The form didn’t load. Please reload the page.'"></script>
 </body>
 </html>

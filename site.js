@@ -1,3 +1,43 @@
+// Request form. Kept first and on its own, so an error elsewhere can't break it.
+// The button is disabled in the HTML and only enabled here, once we handle the submit.
+(function () {
+  const form = document.getElementById("request-form");
+  if (!form) return;
+  const button = form.querySelector("button");
+  const message = document.getElementById("form-message");
+  const label = button.textContent;
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    button.textContent = "Sending";
+    message.className = "form-note";
+    message.textContent = "";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      if (response.ok) {
+        message.textContent = "Received. We’ll reply by email.";
+        message.classList.add("ok");
+        form.reset();
+      } else {
+        message.textContent = "Something went wrong. Try again.";
+        message.classList.add("bad");
+      }
+    } catch (error) {
+      message.textContent = "Network error. Try again.";
+      message.classList.add("bad");
+    }
+    button.disabled = false;
+    button.textContent = label;
+  });
+  button.disabled = false;
+})();
+
 // The SERA app's address, used by every "Sign in" link. Change it only here.
 const SERA_APP_URL = "https://sera.alldatalabs.in";
 
@@ -8,7 +48,6 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
   const panel = document.getElementById("menu");
   const progress = document.getElementById("progress");
   const memo = document.getElementById("memo");
-  const form = document.getElementById("request-form");
   const railLinks = Array.from(document.querySelectorAll(".rail a"));
   const sections = railLinks
     .map(function (link) { return document.querySelector(link.getAttribute("href")); })
@@ -93,42 +132,6 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       link.hidden = false;
     });
   }
-
-  if (!form) return;
-  const formButton = form.querySelector("button");
-  const buttonLabel = formButton.textContent;
-
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    const message = document.getElementById("form-message");
-    const button = formButton;
-    button.disabled = true;
-    button.textContent = "Sending";
-    message.className = "form-note";
-    message.textContent = "";
-
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
-      });
-      if (response.ok) {
-        message.textContent = "Received. We’ll reply by email.";
-        message.classList.add("ok");
-        form.reset();
-      } else {
-        message.textContent = "Something went wrong. Try again.";
-        message.classList.add("bad");
-      }
-    } catch (error) {
-      message.textContent = "Network error. Try again.";
-      message.classList.add("bad");
-    }
-
-    button.disabled = false;
-    button.textContent = buttonLabel;
-  });
 })();
 
 
