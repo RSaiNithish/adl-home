@@ -11,8 +11,13 @@
       }
     } catch (e) {}
   </script>
-  <meta name="description" content="All Data Labs scores a trial file and returns a memo you can rerun: Kill, Renegotiate, or Continue. Every figure ties back to the rows.">
-  <title>All Data Labs | Trial signal memo</title>
+  <title>All Data Labs | Get your data ready for investors</title>
+  <meta name="description" content="All Data Labs helps data vendors map names to listed companies, fix what a buyer will question, and show where the data works.">
+  <link rel="canonical" href="https://alldatalabs.in/">
+  <meta property="og:title" content="All Data Labs | Get your data ready for investors">
+  <meta property="og:description" content="All Data Labs helps data vendors map names to listed companies, fix what a buyer will question, and show where the data works.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alldatalabs.in/">
   <link rel="icon" href="logo-dark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,351 +35,138 @@
 
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top">
+      <a class="brand" href="index.html">
         <img class="logo-for-dark" src="logo-dark.png" alt="" width="34" height="34">
         <img class="logo-for-light" src="logo-light.png" alt="" width="34" height="34">
         <span>All Data Labs</span>
       </a>
       <ul class="nav-links">
-        <li><a href="#method">Method</a></li>
-        <li><a href="#checks">Checks</a></li>
-        <li><a href="#verdicts">Verdicts</a></li>
-        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="sera.html">SERA</a></li>
+        <li><a href="data-readiness.html">Readiness Report</a></li>
+        <li><a href="signal-check.html">Signal Check</a></li>
+        <li><a href="sera.html#pricing">Pricing</a></li>
       </ul>
       <div class="bar-actions">
         <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
-        <a class="btn btn-small" href="#request">Request a memo</a>
+        <a class="btn btn-small" href="#request">Request a report</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       </div>
     </div>
   </header>
 
-  <nav class="nav-panel" id="menu" hidden>
-    <a href="#method">Method</a>
-    <a href="#checks">Checks</a>
-    <a href="#verdicts">Verdicts</a>
-    <a href="#pricing">Pricing</a>
-    <a class="panel-cta" href="#request">Request a memo</a>
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="sera.html">SERA</a>
+    <a href="data-readiness.html">Readiness Report</a>
+    <a href="signal-check.html">Signal Check</a>
+    <a href="sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="#request">Request a report</a>
   </nav>
 
   <nav class="rail" aria-label="Sections">
-    <a href="#top"><i></i>Memo</a>
-    <a href="#method"><i></i>Method</a>
-    <a href="#checks"><i></i>Checks</a>
-    <a href="#verdicts"><i></i>Verdicts</a>
-    <a href="#pricing"><i></i>Pricing</a>
+    <a href="#top"><i></i>Start</a>
+    <a href="#path"><i></i>Path</a>
+    <a href="#products"><i></i>Products</a>
+    <a href="#example"><i></i>Example</a>
+    <a href="#request"><i></i>Request</a>
   </nav>
 
   <main id="top">
     <div class="wrap spread">
       <div class="hero-copy">
-        <p class="kicker"><span>01</span> Trial signal memo</p>
-        <h1>Score the trial<em>before anyone talks about alpha.</em></h1>
-        <p class="lede">
-          Send a trial file and a list of companies. Get a memo you can rerun: Kill, Renegotiate, or Continue. Every figure ties back to the rows. The fund keeps the alpha model.
-        </p>
-        <div class="actions">
-          <a class="btn" href="#request">Request a memo</a>
-          <a class="link" href="#checks">See the checks</a>
-        </div>
+        <p class="kicker"><span>01</span> For data vendors</p>
+        <h1>Get your data ready for investors.</h1>
+        <p class="lede">Map the names. Fix the gaps. Show where it works. Find the problems before a fund does.</p>
+        <div class="actions"><a class="btn" href="#request">Request a report</a><a class="link" href="sera.html#demo">See the SERA demo</a></div>
         <ul class="facts">
-          <li>
-            <strong>39%</strong>
-            <span>Trials die for lack of a signal</span>
-          </li>
-          <li>
-            <strong>27%</strong>
-            <span>Buyers convert more than a quarter of trials</span>
-          </li>
-          <li>
-            <strong>4–6 mo</strong>
-            <span>Onboarding time for 36% of buyers</span>
-          </li>
+          <li><strong>39%</strong><span>of buyers say no visible signal is the main reason a trial doesn’t become a purchase</span></li>
+          <li><strong>25%</strong><span>say the main reason is price</span></li>
+          <li><strong>~3 months</strong><span>is a typical trial, usually unpaid</span></li>
         </ul>
-        <p class="source">Neudata buyer surveys, 2026. Investment managers spent about $2.8bn on alternative data in 2025.</p>
+        <p class="source"><a href="https://www.neudata.co/press-release/alternative-data-budget-confidence-hits-3-year-high-while-ai-returns-remain-efficiency-led-neudata-s-2026-industry-report">Neudata 2026 survey</a>, 69 data buyers. Trial length: <a href="https://www.neudata.co/blog/turning-data-into-revenue-what-every-business-needs-to-know-before-they-start">Neudata</a>.</p>
       </div>
-
       <aside class="spread-memo">
         <div class="sheet">
-          <i class="crop tl" aria-hidden="true"></i>
-          <i class="crop tr" aria-hidden="true"></i>
-          <i class="crop bl" aria-hidden="true"></i>
-          <i class="crop br" aria-hidden="true"></i>
-          <article class="memo" id="memo" aria-label="Sample trial memo">
-            <header class="memo-mast">
-              <span>All Data Labs</span>
-              <span>Sample</span>
-            </header>
+          <i class="crop tl" aria-hidden="true"></i><i class="crop tr" aria-hidden="true"></i><i class="crop bl" aria-hidden="true"></i><i class="crop br" aria-hidden="true"></i>
+          <article class="memo" id="memo" aria-label="Sample Data Readiness Report">
+            <header class="memo-mast"><span>Data Readiness Report</span><span>Sample</span></header>
             <div class="memo-rules" aria-hidden="true"></div>
-            <p class="memo-cmd"><span>trialscore</span> run card_trial/</p>
-            <div class="memo-verdict" id="verdict">
-              <p>Verdict</p>
-              <strong>Renegotiate</strong>
-              <p class="rule-id">renegotiate-history</p>
-            </div>
+            <div class="memo-verdict"><p>Result</p><strong>Fix first</strong><p class="rule-id">3 fixes · 1 open question</p></div>
             <div class="rows">
-              <div class="row" id="match-lg">
-                <div>
-                  <div class="name">Index-weight match</div>
-                  <div class="sub">Large names</div>
-                </div>
-                <div class="val ok">96%</div>
-                <div class="meter" style="--w: 96%"><span></span></div>
-              </div>
-              <div class="row" id="match-sm">
-                <div>
-                  <div class="name">Small-name match</div>
-                  <div class="sub">Smaller names</div>
-                </div>
-                <div class="val miss">31%</div>
-                <div class="meter miss" style="--w: 31%"><span></span></div>
-              </div>
-              <div class="row" id="pit">
-                <div>
-                  <div class="name">Point in time</div>
-                  <div class="sub">No first-seen column</div>
-                </div>
-                <div class="val warn">Unverified</div>
-              </div>
-              <div class="row" id="panel">
-                <div>
-                  <div class="name">Panel, year two</div>
-                  <div class="sub">Versus year one</div>
-                </div>
-                <div class="val warn">2.1×</div>
-              </div>
-              <div class="row" id="rev-event">
-                <div>
-                  <div class="name">Revenue fit, event date</div>
-                  <div class="sub">Rank correlation</div>
-                </div>
-                <div class="val">0.62</div>
-                <div class="meter" style="--w: 62%"><span></span></div>
-              </div>
-              <div class="row" id="rev-lag">
-                <div>
-                  <div class="name">Revenue fit, after lag</div>
-                  <div class="sub">Once the filing date applies</div>
-                </div>
-                <div class="val warn">0.28</div>
-                <div class="meter" style="--w: 28%"><span></span></div>
-              </div>
+              <div class="row"><div><div class="name">Company mapping</div><div class="sub">Names that lead to a listed company</div></div><div class="val ok">Ready</div></div>
+              <div class="row"><div><div class="name">Coverage</div><div class="sub">Companies and sectors</div></div><div class="val ok">Ready</div></div>
+              <div class="row"><div><div class="name">History</div><div class="sub">No first-seen date on older rows</div></div><div class="val warn">Fix first</div></div>
+              <div class="row"><div><div class="name">Stability</div><div class="sub">Panel doubles in year two</div></div><div class="val warn">Fix first</div></div>
+              <div class="row"><div><div class="name">File quality</div><div class="sub">Gaps, duplicates, formats</div></div><div class="val ok">Ready</div></div>
+              <div class="row"><div><div class="name">Documentation</div><div class="sub">No data dictionary</div></div><div class="val warn">Fix first</div></div>
+              <div class="row"><div><div class="name">Compliance file</div><div class="sub">Consent record not supplied</div></div><div class="val miss">Can’t tell</div></div>
             </div>
-            <p class="memo-foot">Mapping accepted. Ambiguous names stay unmatched. The fund keeps the alpha model.</p>
+            <p class="memo-foot">Start with history. A buyer can’t test the older rows until each one shows when it was first available.</p>
           </article>
         </div>
-        <p class="sheet-cap">Sample card panel · memo.json</p>
+        <p class="sheet-cap">Sample report · invented results</p>
       </aside>
-
       <div class="spread-rest">
-        <section class="block" id="method">
-          <p class="kicker"><span>02</span> Method</p>
-          <h2>A file in. A verdict out.</h2>
-          <p class="lede">The same inputs rewrite the same memo.</p>
-          <ol class="steps">
-            <li class="step">
-              <span class="num">01</span>
-              <h3>File</h3>
-              <p>A trial history plus the buyer’s list of companies. Two drops of the same weeks are better than one.</p>
-            </li>
-            <li class="step">
-              <span class="num">02</span>
-              <h3>Map</h3>
-              <p>Names resolve to a FIGI. Ambiguous stays ambiguous and counts as a miss.</p>
-            </li>
-            <li class="step">
-              <span class="num">03</span>
-              <h3>Checks</h3>
-              <p>Coverage, point in time, known events, and reported revenue after the filing date.</p>
-            </li>
-            <li class="step">
-              <span class="num">04</span>
-              <h3>Memo</h3>
-              <p>Kill, Renegotiate, or Continue. The rule id and the rows sit under every number.</p>
-            </li>
+    <section class="block" id="path">
+      <p class="kicker"><span>02</span> The path</p>
+      <h2>Map it. Fix it. Test it.</h2>
+      <p class="lede">Each step finds the problems that would sink the next one.</p>
+      <ol class="steps">
+            <li class="step"><span class="num">01</span><h3>SERA</h3><p>Turns the names in your data into listed companies, with the ownership chain and sources.</p></li>
+            <li class="step"><span class="num">02</span><h3>Readiness Report</h3><p>Checks your data the way a buyer’s data team would, and tells you what to fix first.</p></li>
+            <li class="step"><span class="num">03</span><h3>Signal Check</h3><p>Compares your data with the revenue companies later reported, and shows where it works.</p></li>
           </ol>
-          <p class="aside">A model may propose the column map. It does not score the file, and it does not see the fund’s alpha model.</p>
-        </section>
-
-        <section class="block" id="checks">
-          <p class="kicker"><span>03</span> Checks</p>
-          <h2>Six tests. No blended score.</h2>
-          <p class="lede">These are the checks a data team already runs by hand in the first weeks of a trial. The public benchmark is reported revenue, using the SEC filing date. There is no price panel and no Sharpe ratio.</p>
-          <p class="hint">Point at a test. The sample memo marks the figure.</p>
-          <div class="checks">
-            <article class="check" tabindex="0" data-hl="pit">
-              <span class="num">01</span>
-              <h3>File adequacy</h3>
-              <p>Event date, first-seen date, and a revision flag. A zero is not a missing value unless the manifest says so.</p>
-            </article>
-            <article class="check" tabindex="0" data-hl="match-lg match-sm">
-              <span class="num">02</span>
-              <h3>Entity match</h3>
-              <p>Weighted coverage of the buyer’s names. A fuzzy guess can propose a FIGI. It cannot write one.</p>
-            </article>
-            <article class="check" tabindex="0" data-hl="panel">
-              <span class="num">03</span>
-              <h3>Coverage shape</h3>
-              <p>Whether the panel stays stable through time, including names that later delisted.</p>
-            </article>
-            <article class="check" tabindex="0" data-hl="pit">
-              <span class="num">04</span>
-              <h3>Point in time</h3>
-              <p>Two drops of the same week agree, or the change carries a new first-seen time.</p>
-            </article>
-            <article class="check" tabindex="0" data-hl="verdict">
-              <span class="num">05</span>
-              <h3>Known events</h3>
-              <p>Closures, outages, or layoffs move the series the way the public record says they should. The event list is frozen before the run.</p>
-            </article>
-            <article class="check" tabindex="0" data-hl="rev-event rev-lag">
-              <span class="num">06</span>
-              <h3>Public benchmark</h3>
-              <p>Rank correlation with reported revenue, counted only once the filing date says the data was knowable.</p>
-            </article>
-          </div>
-        </section>
+    </section>
       </div>
     </div>
-
-    <section class="wrap block" id="verdicts">
-      <p class="kicker"><span>04</span> Verdicts</p>
-      <h2>First matching rule wins.</h2>
-      <p class="lede">Renegotiate is the useful outcome in a live trial. It says what to fix, what to cut from the price, and which history must not be backtested.</p>
-      <div class="triptych">
-        <article>
-          <p class="idx">01</p>
-          <h3><i class="mark kill" aria-hidden="true"></i>Kill</h3>
-          <p>The weighted match is too thin, or known events fail in the wrong direction. Stop the trial and send the misses back.</p>
-        </article>
-        <article>
-          <p class="idx">02</p>
-          <h3><i class="mark hold" aria-hidden="true"></i>Renegotiate</h3>
-          <p>A relationship may exist, but the history was rebuilt, the panel jumped, or the fit shrinks once publication lag is applied.</p>
-        </article>
-        <article>
-          <p class="idx">03</p>
-          <h3><i class="mark go" aria-hidden="true"></i>Continue</h3>
-          <p>Mapping holds on small names, revisions are logged, and a pre-registered public test still points the right way after lag.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap block" id="who">
-      <p class="kicker"><span>05</span> Who it’s for</p>
-      <h2>Vendors first. Funds second.</h2>
-      <p class="lede">Card spend is the account. Job postings are the demo. The memo format stays the same. The event library changes.</p>
+    <section class="wrap block" id="products">
+      <p class="kicker"><span>03</span> What we do</p>
+      <h2>Start where you are stuck.</h2>
       <div class="people">
-        <article>
-          <p class="status">Now</p>
-          <h3>Data vendors</h3>
-          <p>You are mid-trial and the buyer cannot see a signal. The memo goes in the data room: what matched, what was rebuilt, and what to change before the quarter ends.</p>
-        </article>
-        <article>
-          <p class="status">Next</p>
-          <h3>Buy-side data teams</h3>
-          <p>The same checks on every inbound file, inside your cloud. Re-run them when the live feed revises a past week.</p>
-        </article>
-        <article>
-          <p class="status later">Stays with you</p>
-          <h3>The alpha model</h3>
-          <p>We do not estimate a book, search theses, or certify a return. After Continue, that work is yours.</p>
-        </article>
+        <article><p class="status">Names</p><h3>SERA</h3><p>You have brands, shops, web addresses or card lines, and buyers want tickers. <a href="sera.html">See SERA</a></p></article>
+        <article><p class="status">Readiness</p><h3>Data Readiness Report</h3><p>You have a dataset and want to know what a fund will question. <a href="data-readiness.html">See the report</a></p></article>
+        <article><p class="status">Proof</p><h3>Signal Check</h3><p>Your data is in shape and you need to show where it works. <a href="signal-check.html">See Signal Check</a></p></article>
       </div>
     </section>
-
+    <section class="wrap block" id="example">
+      <p class="kicker"><span>04</span> SERA</p>
+      <h2>Your data says Ray-Ban. The market says EL.PA.</h2>
+      <p class="lede">SERA follows the ownership from the name you have to the company that is listed.</p>
+      <ol class="chain">
+        <li><span>Brand</span><strong>Ray-Ban</strong></li>
+        <li><span>Private</span><strong>Luxottica Group S.p.A.</strong></li>
+        <li><span>Public</span><strong>EssilorLuxottica</strong></li>
+        <li><span>Euronext Paris</span><strong>EL.PA</strong></li>
+      </ol>
+      <p class="source">Saved SERA answer, 28 December 2026.</p>
+      <div class="actions"><a class="btn" href="sera.html#demo">Open the demo</a></div>
+    </section>
     <section class="wrap pull">
-      <blockquote>
-        The trial dies while someone is still <em>mapping names</em>. Score the file, or say it is not evidence yet.
-      </blockquote>
-      <cite>All Data Labs</cite>
+      <blockquote>The trial dies while someone is still <em>mapping names</em>.</blockquote>
     </section>
-
-    <section class="wrap block" id="pricing">
-      <p class="kicker"><span>06</span> Pricing</p>
-      <h2>Less than one feed you kill.</h2>
-      <p class="lede">Design-partner memos are $2k to $15k. A dataset license is often $50k to $500k a year. There is no free information-coefficient preview.</p>
-      <div class="prices">
-        <article>
-          <p class="tier">Design partner</p>
-          <h3>Trial memo</h3>
-          <p class="price">$2k–$15k</p>
-          <p class="price-sub">One dataset, one run you can rerun</p>
-          <ul>
-            <li>Six checks and a rule id</li>
-            <li>Match table, with ambiguous names listed</li>
-            <li>Point-in-time diff when you send two drops</li>
-            <li>Known-event results for that dataset family</li>
-            <li>Revenue comparison after the filing date</li>
-            <li>A hash of the files and the thresholds</li>
-          </ul>
-          <a class="btn" href="#request">Request a memo</a>
-        </article>
-        <article>
-          <p class="tier later">Later</p>
-          <h3>Inside the fund</h3>
-          <p class="price">Same checks</p>
-          <p class="price-sub">On every inbound trial, in your cloud</p>
-          <ul>
-            <li>Your ticker list stays on your side</li>
-            <li>Re-run when a past week is revised</li>
-            <li>No upload of the alpha model</li>
-            <li>Additivity against your book only after Continue</li>
-          </ul>
-          <a class="btn btn-ghost" href="#request">Talk to us</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap block" id="landscape">
-      <p class="kicker"><span>07</span> Landscape</p>
-      <h2>The labs start after the file is clean.</h2>
-      <p class="lede">Discovery catalogs list the dataset. Research platforms backtest a ticker-mapped panel. The trial usually dies while that panel is still being built.</p>
-      <table class="jobs">
-        <thead>
-          <tr>
-            <th>Job</th>
-            <th>Who already does it</th>
-            <th>What we do</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Job">Find a dataset</td>
-            <td data-label="Who already does it">Neudata, Eagle Alpha</td>
-            <td class="ours" data-label="What we do">We start after you have a file</td>
-          </tr>
-          <tr>
-            <td data-label="Job">Backtest a mapped panel</td>
-            <td data-label="Who already does it">AltHub, Exabel, Neuravest, CloudQuant</td>
-            <td class="ours" data-label="What we do">We score the file those labs assume</td>
-          </tr>
-          <tr>
-            <td data-label="Job">Scrape and structure the web</td>
-            <td data-label="Who already does it">Bright Data, Oxylabs, Kadoa</td>
-            <td class="ours" data-label="What we do">We do not collect the trial for you</td>
-          </tr>
-          <tr>
-            <td data-label="Job">Read filings and transcripts</td>
-            <td data-label="Who already does it">AlphaSense, Hebbia, internal tools</td>
-            <td class="ours" data-label="What we do">We do not write the research note</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
     <section class="wrap block" id="request">
-      <p class="kicker"><span>08</span> Design partners</p>
-      <h2>Have a trial that is stalling?</h2>
-      <p class="lede">Send a note. The first memos are design partnerships on a live file, not a badge for a backtest.</p>
-      <form id="waitlist-form" action="https://formspree.io/f/meewpedw" method="POST">
-        <div class="form-row">
+      <p class="kicker"><span>05</span> Request</p>
+      <h2>Tell us about your data.</h2>
+      <p class="lede">A line or two is enough. We’ll reply by email.</p>
+      <form id="request-form" action="https://formspree.io/f/meewpedw" method="POST">
+        <div class="form-grid">
           <div class="field">
             <label for="email">Work email</label>
             <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
           </div>
-          <button class="btn" type="submit">Request a memo</button>
+          <div class="field">
+            <label for="interest">I’m interested in</label>
+            <select id="interest" name="interest"><option>SERA</option><option selected>Data Readiness Report</option><option>Signal Check</option><option>Not sure yet</option></select>
+          </div>
+          <div class="field">
+            <label for="data">What is in your data?</label>
+            <input id="data" name="data" type="text" placeholder="Card spend, app usage, job posts">
+          </div>
+          <div class="field">
+            <label for="size">How many names, roughly?</label>
+            <input id="size" name="size" type="text" placeholder="5,000">
+          </div>
         </div>
+        <button class="btn" type="submit">Send request</button>
         <p class="form-note" id="form-message" role="status"></p>
       </form>
     </section>
@@ -382,7 +174,8 @@
 
   <footer>
     <div class="wrap foot">
-      <p><strong>All Data Labs</strong> · Score the trial.</p>
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you.</p>
       <p>© 2026</p>
     </div>
   </footer>

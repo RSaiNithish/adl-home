@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090908">
+  <script>
+    try {
+      if (localStorage.getItem("adl-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <title>Signal Check | All Data Labs</title>
+  <meta name="description" content="See where your dataset tracks reported company revenue, and where it doesn’t, before a fund tests it.">
+  <link rel="canonical" href="https://alldatalabs.in/signal-check">
+  <meta property="og:title" content="Signal Check | All Data Labs">
+  <meta property="og:description" content="See where your dataset tracks reported company revenue, and where it doesn’t, before a fund tests it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alldatalabs.in/signal-check">
+  <link rel="icon" href="logo-dark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img class="logo-for-dark" src="logo-dark.png" alt="" width="34" height="34">
+        <img class="logo-for-light" src="logo-light.png" alt="" width="34" height="34">
+        <span>All Data Labs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="sera.html">SERA</a></li>
+        <li><a href="data-readiness.html">Readiness Report</a></li>
+        <li><a href="signal-check.html" aria-current="page">Signal Check</a></li>
+        <li><a href="sera.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="bar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
+        <a class="btn btn-small" href="#request">Ask about your data</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="sera.html">SERA</a>
+    <a href="data-readiness.html">Readiness Report</a>
+    <a href="signal-check.html">Signal Check</a>
+    <a href="sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="#request">Ask about your data</a>
+  </nav>
+
+  <nav class="rail" aria-label="Sections">
+    <a href="#top"><i></i>Check</a>
+    <a href="#how"><i></i>How</a>
+    <a href="#get"><i></i>You get</a>
+    <a href="#need"><i></i>Needs</a>
+    <a href="#limits"><i></i>Limits</a>
+    <a href="#request"><i></i>Request</a>
+  </nav>
+
+  <main id="top">
+    <div class="wrap spread">
+      <div class="hero-copy">
+        <p class="kicker"><span>01</span> Signal Check</p>
+        <h1>Know where your data works<em>before a fund tells you it doesn’t.</em></h1>
+        <p class="lede">We compare your data with the revenue companies later reported, using only what was available at the time.</p>
+        <div class="actions"><a class="btn" href="#request">Ask about your data</a><a class="link" href="#need">See what it needs</a></div>
+        
+      </div>
+      <aside class="spread-memo">
+        <div class="sheet">
+          <i class="crop tl" aria-hidden="true"></i><i class="crop tr" aria-hidden="true"></i><i class="crop bl" aria-hidden="true"></i><i class="crop br" aria-hidden="true"></i>
+          <article class="memo" id="memo" aria-label="Sample Signal Check">
+            <header class="memo-mast"><span>Signal Check</span><span>Sample</span></header>
+            <div class="memo-rules" aria-hidden="true"></div>
+            <div class="memo-verdict"><p>Result</p><strong>Works in restaurants</strong><p class="rule-id">36 companies · 12 quarters</p></div>
+            <div class="rows">
+              <div class="row"><div><div class="name">Restaurants</div><div class="sub">14 companies</div></div><div class="val ok">0.61</div><div class="meter" style="--w: 61%"><span></span></div></div>
+              <div class="row"><div><div class="name">Grocery</div><div class="sub">9 companies</div></div><div class="val warn">0.34</div><div class="meter" style="--w: 34%"><span></span></div></div>
+              <div class="row"><div><div class="name">Apparel</div><div class="sub">13 companies</div></div><div class="val miss">0.06</div><div class="meter miss" style="--w: 6%"><span></span></div></div>
+            </div>
+            <p class="memo-foot">Approach funds that cover restaurants first. Don’t lead with apparel. All 36 companies are listed, including the ones that failed.</p>
+          </article>
+        </div>
+        <p class="sheet-cap">Sample · invented figures · rank correlation with reported revenue growth</p>
+      </aside>
+      <div class="spread-rest">
+    <section class="block" id="how">
+      <p class="kicker"><span>02</span> How it works</p>
+      <h2>The test is fixed before we see a result.</h2>
+      <ol class="steps">
+            <li class="step"><span class="num">01</span><h3>Fit</h3><p>We check that your data can be tested. If it can’t, we say so before you pay.</p></li>
+            <li class="step"><span class="num">02</span><h3>Lock</h3><p>We write down the companies, dates and method before looking at any result.</p></li>
+            <li class="step"><span class="num">03</span><h3>Match</h3><p>Names are mapped with SERA. We check past ownership changes by hand.</p></li>
+            <li class="step"><span class="num">04</span><h3>Compare</h3><p>Your data is compared with reported revenue growth, using only what was available before each company reported.</p></li>
+            <li class="step"><span class="num">05</span><h3>Report</h3><p>You see every company tested, including the ones that failed.</p></li>
+          </ol>
+    </section>
+    <section class="block" id="get">
+      <p class="kicker"><span>03</span> What you receive</p>
+      <h2>Something a buyer can check.</h2>
+      <ol class="steps">
+            <li class="step"><span class="num">01</span><h3>Company results</h3><p>One line for each company in the test.</p></li>
+            <li class="step"><span class="num">02</span><h3>Sector view</h3><p>Where your data is strong, weak or silent.</p></li>
+            <li class="step"><span class="num">03</span><h3>Who to call first</h3><p>The types of fund that fit your strongest results.</p></li>
+            <li class="step"><span class="num">04</span><h3>Methods page</h3><p>What we tested and how, written for a buyer’s data team.</p></li>
+          </ol>
+    </section>
+      </div>
+    </div>
+    <section class="wrap block" id="need">
+      <p class="kicker"><span>04</span> What it needs</p>
+      <h2>Not every dataset can be tested.</h2>
+      <p class="lede">These are the minimums. Below them, a result would be mostly luck.</p>
+      <table class="jobs">
+        <thead><tr><th>Requirement</th><th>Minimum</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Requirement">History</td><td data-label="Minimum">12 quarters</td><td data-label="Why">Growth is measured against the same quarter a year earlier, so the first four quarters are used up</td></tr>
+          <tr><td data-label="Requirement">Companies</td><td data-label="Minimum">About 30 with enough data</td><td data-label="Why">A few good matches can happen by chance</td></tr>
+          <tr><td data-label="Requirement">Listing</td><td data-label="Minimum">Companies that file quarterly results with the SEC</td><td data-label="Why">Their results are public, comparable and dated</td></tr>
+          <tr><td data-label="Requirement">Type of data</td><td data-label="Minimum">Something that should move with sales</td><td data-label="Why">Card spend, orders, visits or app use. Not every dataset does</td></tr>
+          <tr><td data-label="Requirement">Dates</td><td data-label="Minimum">When each row was first available</td><td data-label="Why">Without it, the test could use data nobody had yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="wrap block" id="limits">
+      <p class="kicker"><span>05</span> Honest limits</p>
+      <h2>What the answer means.</h2>
+      <div class="people">
+        <article><p class="status">Yes</p><h3>Your data tracked revenue</h3><p>In these companies, over this period. It does not guarantee investment returns.</p></article>
+        <article><p class="status">No</p><h3>We found no match</h3><p>You still get the full report. It is better to know before months of unpaid trials.</p></article>
+        <article><p class="status">Paid by you</p><h3>So the method is open</h3><p>You pay for the test, not for the answer. That is why the method is fixed first and every company is shown.</p></article>
+      </div>
+    </section>
+    <section class="wrap block" id="request">
+      <p class="kicker"><span>06</span> Request</p>
+      <h2>Can your data be tested?</h2>
+      <p class="lede">Tell us what it covers and how far back it goes. We’ll say whether it fits, and give you a fixed price before any work starts.</p>
+      <form id="request-form" action="https://formspree.io/f/meewpedw" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="interest">I’m interested in</label>
+            <select id="interest" name="interest"><option>SERA</option><option>Data Readiness Report</option><option selected>Signal Check</option><option>Not sure yet</option></select>
+          </div>
+          <div class="field">
+            <label for="data">What is in your data?</label>
+            <input id="data" name="data" type="text" placeholder="Card spend, app usage, job posts">
+          </div>
+          <div class="field">
+            <label for="size">How far back does it go?</label>
+            <input id="size" name="size" type="text" placeholder="3 years">
+          </div>
+        </div>
+        <button class="btn" type="submit">Ask about your data</button>
+        <p class="form-note" id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you.</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

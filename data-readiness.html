@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090908">
+  <script>
+    try {
+      if (localStorage.getItem("adl-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <title>Data Readiness Report | All Data Labs</title>
+  <meta name="description" content="Seven checks on your dataset, done the way a buyer’s data team would, and a list of what to fix before you send the trial.">
+  <link rel="canonical" href="https://alldatalabs.in/data-readiness">
+  <meta property="og:title" content="Data Readiness Report | All Data Labs">
+  <meta property="og:description" content="Seven checks on your dataset, done the way a buyer’s data team would, and a list of what to fix before you send the trial.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alldatalabs.in/data-readiness">
+  <link rel="icon" href="logo-dark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img class="logo-for-dark" src="logo-dark.png" alt="" width="34" height="34">
+        <img class="logo-for-light" src="logo-light.png" alt="" width="34" height="34">
+        <span>All Data Labs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="sera.html">SERA</a></li>
+        <li><a href="data-readiness.html" aria-current="page">Readiness Report</a></li>
+        <li><a href="signal-check.html">Signal Check</a></li>
+        <li><a href="sera.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="bar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
+        <a class="btn btn-small" href="#request">Request a report</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="sera.html">SERA</a>
+    <a href="data-readiness.html">Readiness Report</a>
+    <a href="signal-check.html">Signal Check</a>
+    <a href="sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="#request">Request a report</a>
+  </nav>
+
+  <nav class="rail" aria-label="Sections">
+    <a href="#top"><i></i>Report</a>
+    <a href="#checks"><i></i>Checks</a>
+    <a href="#get"><i></i>You get</a>
+    <a href="#limits"><i></i>Limits</a>
+    <a href="#request"><i></i>Request</a>
+  </nav>
+
+  <main id="top">
+    <div class="wrap spread">
+      <div class="hero-copy">
+        <p class="kicker"><span>01</span> Data Readiness Report</p>
+        <h1>Find out what a fund will reject<em>before you send the trial.</em></h1>
+        <p class="lede">Send a sample of your data. We check it the way a buyer’s data team would, and tell you what to fix first.</p>
+        <div class="actions"><a class="btn" href="#request">Request a report</a><a class="link" href="#checks">See the checks</a></div>
+        
+      </div>
+      <aside class="spread-memo">
+        <div class="sheet">
+          <i class="crop tl" aria-hidden="true"></i><i class="crop tr" aria-hidden="true"></i><i class="crop bl" aria-hidden="true"></i><i class="crop br" aria-hidden="true"></i>
+          <article class="memo" id="memo" aria-label="Sample Data Readiness Report">
+            <header class="memo-mast"><span>Data Readiness Report</span><span>Sample</span></header>
+            <div class="memo-rules" aria-hidden="true"></div>
+            <div class="memo-verdict"><p>Result</p><strong>Fix first</strong><p class="rule-id">3 fixes · 1 open question</p></div>
+            <div class="rows">
+              <div class="row"><div><div class="name">Company mapping</div><div class="sub">Names that lead to a listed company</div></div><div class="val ok">Ready</div></div>
+              <div class="row"><div><div class="name">Coverage</div><div class="sub">Companies and sectors</div></div><div class="val ok">Ready</div></div>
+              <div class="row"><div><div class="name">History</div><div class="sub">No first-seen date on older rows</div></div><div class="val warn">Fix first</div></div>
+              <div class="row"><div><div class="name">Stability</div><div class="sub">Panel doubles in year two</div></div><div class="val warn">Fix first</div></div>
+              <div class="row"><div><div class="name">File quality</div><div class="sub">Gaps, duplicates, formats</div></div><div class="val ok">Ready</div></div>
+              <div class="row"><div><div class="name">Documentation</div><div class="sub">No data dictionary</div></div><div class="val warn">Fix first</div></div>
+              <div class="row"><div><div class="name">Compliance file</div><div class="sub">Consent record not supplied</div></div><div class="val miss">Can’t tell</div></div>
+            </div>
+            <p class="memo-foot">Start with history. A buyer can’t test the older rows until each one shows when it was first available.</p>
+          </article>
+        </div>
+        <p class="sheet-cap">Sample report · invented results</p>
+      </aside>
+      <div class="spread-rest">
+    <section class="block" id="checks">
+      <p class="kicker"><span>02</span> The checks</p>
+      <h2>Seven checks. One result each.</h2>
+      <p class="lede">Every check comes back as Ready, Fix first, or Can’t tell. There is no blended score to hide behind.</p>
+      <ol class="steps">
+            <li class="step"><span class="num">01</span><h3>Company mapping</h3><p>How many names lead to a listed company?</p></li>
+            <li class="step"><span class="num">02</span><h3>Coverage</h3><p>Which companies and sectors are covered, and how well?</p></li>
+            <li class="step"><span class="num">03</span><h3>History</h3><p>Can a buyer see what the data showed on a past date?</p></li>
+            <li class="step"><span class="num">04</span><h3>Stability</h3><p>Does the panel jump, shrink or get rebuilt?</p></li>
+            <li class="step"><span class="num">05</span><h3>File quality</h3><p>Are there gaps, duplicates or changing formats?</p></li>
+            <li class="step"><span class="num">06</span><h3>Documentation</h3><p>Could a buyer understand the file without calling you?</p></li>
+            <li class="step"><span class="num">07</span><h3>Compliance file</h3><p>Are your answers on source, consent and personal data ready?</p></li>
+          </ol>
+    </section>
+    <section class="block" id="get">
+      <p class="kicker"><span>03</span> What you receive</p>
+      <h2>A list of fixes, in order.</h2>
+      <ol class="steps">
+            <li class="step"><span class="num">01</span><h3>The report</h3><p>Each result, with the rows behind it.</p></li>
+            <li class="step"><span class="num">02</span><h3>The fix list</h3><p>What to change first, and why a buyer will care.</p></li>
+            <li class="step"><span class="num">03</span><h3>Mapped companies</h3><p>Your names matched to listed companies through SERA.</p></li>
+            <li class="step"><span class="num">04</span><h3>Data dictionary</h3><p>A first draft for you to correct and send to buyers.</p></li>
+          </ol>
+    </section>
+      </div>
+    </div>
+    <section class="wrap block" id="limits">
+      <p class="kicker"><span>04</span> What it isn’t</p>
+      <h2>Plain limits.</h2>
+      <div class="people">
+        <article><p class="status">Legal</p><h3>Not legal advice</h3><p>We check whether your answers are ready. Your lawyer decides whether they are right.</p></article>
+        <article><p class="status">Sales</p><h3>Not a promise of a sale</h3><p>It removes reasons to say no. The buyer still decides.</p></article>
+        <article><p class="status">Signal</p><h3>Not proof of signal</h3><p>That is a separate test, and it only makes sense once the data is ready. <a href="signal-check.html">See Signal Check</a></p></article>
+      </div>
+    </section>
+    <section class="wrap block" id="request">
+      <p class="kicker"><span>05</span> Request</p>
+      <h2>Have a dataset to sell?</h2>
+      <p class="lede">Tell us what it covers. We’ll reply with what we need and a fixed price before any work starts.</p>
+      <form id="request-form" action="https://formspree.io/f/meewpedw" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="interest">I’m interested in</label>
+            <select id="interest" name="interest"><option>SERA</option><option selected>Data Readiness Report</option><option>Signal Check</option><option>Not sure yet</option></select>
+          </div>
+          <div class="field">
+            <label for="data">What is in your data?</label>
+            <input id="data" name="data" type="text" placeholder="Card spend, app usage, job posts">
+          </div>
+          <div class="field">
+            <label for="size">How far back does it go?</label>
+            <input id="size" name="size" type="text" placeholder="3 years">
+          </div>
+        </div>
+        <button class="btn" type="submit">Request a report</button>
+        <p class="form-note" id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you.</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

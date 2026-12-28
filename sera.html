@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090908">
+  <script>
+    try {
+      if (localStorage.getItem("adl-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <title>SERA | From any name to the listed company behind it</title>
+  <meta name="description" content="Give SERA a brand, product, company, web address, app or card line. Get the listed company, the ownership chain and the sources.">
+  <link rel="canonical" href="https://alldatalabs.in/sera">
+  <meta property="og:title" content="SERA | From any name to the listed company behind it">
+  <meta property="og:description" content="Give SERA a brand, product, company, web address, app or card line. Get the listed company, the ownership chain and the sources.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alldatalabs.in/sera">
+  <link rel="icon" href="logo-dark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img class="logo-for-dark" src="logo-dark.png" alt="" width="34" height="34">
+        <img class="logo-for-light" src="logo-light.png" alt="" width="34" height="34">
+        <span>All Data Labs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="sera.html" aria-current="page">SERA</a></li>
+        <li><a href="data-readiness.html">Readiness Report</a></li>
+        <li><a href="signal-check.html">Signal Check</a></li>
+        <li><a href="sera.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="bar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
+        <a class="btn btn-small" href="#request">Request access</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="sera.html">SERA</a>
+    <a href="data-readiness.html">Readiness Report</a>
+    <a href="signal-check.html">Signal Check</a>
+    <a href="sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="#request">Request access</a>
+  </nav>
+
+  <nav class="rail" aria-label="Sections">
+    <a href="#top"><i></i>SERA</a>
+    <a href="#demo"><i></i>Demo</a>
+    <a href="#how"><i></i>How</a>
+    <a href="#output"><i></i>Output</a>
+    <a href="#point-in-time"><i></i>Dates</a>
+    <a href="#pricing"><i></i>Pricing</a>
+    <a href="#request"><i></i>Request</a>
+  </nav>
+
+  <main id="top">
+    <div class="wrap page-hero">
+      <p class="kicker"><span>01</span> SERA · Semantic Entity Relationship Agent</p>
+      <h1>Who owns this name, and what is the ticker?</h1>
+      <p class="lede">Give SERA a product, brand, company, web address, app or raw card line. It returns the closest listed company, the ownership chain that leads there, and links to the sources.</p>
+      <div class="actions"><a class="btn" href="#demo">Try the demo</a><a class="link" href="#request">Request access</a><a class="link" data-sera-app hidden>Sign in</a></div>
+      <p class="source">Access is by invitation. New customers start with $50 of credit, enough for 100 names.</p>
+    </div>
+    <section class="wrap block" id="demo">
+      <p class="kicker"><span>02</span> Demo</p>
+      <h2>See a real answer.</h2>
+      <p class="lede">Pick a name. These are saved answers from SERA, returned on 28 December 2026. Nothing runs live on this page.</p>
+      <div class="demo" id="demo-app">
+        <div class="demo-pick" role="group" aria-label="Choose a name"></div>
+        <div class="sheet"><i class="crop tl" aria-hidden="true"></i><i class="crop tr" aria-hidden="true"></i><i class="crop bl" aria-hidden="true"></i><i class="crop br" aria-hidden="true"></i>
+          <article class="memo in demo-out" id="demo-out" aria-live="polite"></article>
+        </div>
+      </div>
+      <h3 class="sub-h">The same answers as a list</h3>
+      <table class="jobs data">
+        <thead><tr><th>Name</th><th>Input type</th><th>Listed company</th><th>Symbol</th><th>ISIN</th><th>Exchange</th><th>Confidence</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Name">Ray-Ban</td><td data-label="Input type">Brand</td><td data-label="Listed company">EssilorLuxottica Société anonyme</td><td data-label="Symbol">EL.PA</td><td data-label="ISIN">FR0000121667</td><td data-label="Exchange">Euronext Paris</td><td data-label="Confidence">0.95</td></tr>
+          <tr><td data-label="Name">STARBUCKS</td><td data-label="Input type">Brand</td><td data-label="Listed company">Starbucks Corporation</td><td data-label="Symbol">SBUX</td><td data-label="ISIN">US8552441094</td><td data-label="Exchange">Nasdaq</td><td data-label="Confidence">0.95</td></tr>
+          <tr><td data-label="Name">KROGER</td><td data-label="Input type">Company</td><td data-label="Listed company">The Kroger Co.</td><td data-label="Symbol">KR</td><td data-label="ISIN">US5010441013</td><td data-label="Exchange">New York Stock Exchange</td><td data-label="Confidence">0.93</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="wrap block" id="why">
+      <p class="kicker"><span>03</span> The problem</p>
+      <h2>Your data says Ray-Ban. The market says EL.PA.</h2>
+      <p class="lede">Datasets are full of the names people use. Markets use tickers. Someone has to connect the two.</p>
+      <div class="people">
+        <article><p class="status">Brand</p><h3>The name is not the company</h3><p>Ray-Ban is a brand. The listed company is EssilorLuxottica.</p></article>
+        <article><p class="status">Parent</p><h3>The owner may not be listed</h3><p>The company that runs the brand can sit one or more steps below the listed parent.</p></article>
+        <article><p class="status">Clash</p><h3>One name, several companies</h3><p>A wrong ticker is worse than a blank, because nobody goes back to check it.</p></article>
+      </div>
+    </section>
+    <section class="wrap block" id="inputs">
+      <p class="kicker"><span>04</span> What you can send</p>
+      <h2>Send the name as you have it.</h2>
+      <table class="jobs keep">
+        <thead><tr><th>Type</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Type">Brand</td><td data-label="Example">Ray-Ban</td></tr>
+          <tr><td data-label="Type">Company</td><td data-label="Example">KROGER</td></tr>
+          <tr><td data-label="Type">Product</td><td data-label="Example">AirPods</td></tr>
+          <tr><td data-label="Type">Web address</td><td data-label="Example">https://www.zappos.com/womens-shoes</td></tr>
+          <tr><td data-label="Type">App</td><td data-label="Example">Candy Crush Saga</td></tr>
+          <tr><td data-label="Type">Card line</td><td data-label="Example">CHIPOTLE 1234 AUSTIN TX</td></tr>
+        </tbody>
+      </table>
+      <p class="aside">Cleaning is included. SERA fixes capitals and spaces, cuts web addresses to the domain, and removes payment prefixes such as “SQ *” and store numbers. You see the cleaned list before anything runs.</p>
+    </section>
+    <section class="wrap block" id="how">
+      <p class="kicker"><span>05</span> How it works</p>
+      <h2>Five steps, and you approve the price.</h2>
+      <ol class="steps">
+            <li class="step"><span class="num">01</span><h3>Send</h3><p>Paste a list or upload a file.</p></li>
+            <li class="step"><span class="num">02</span><h3>Clean</h3><p>Check the cleaned names.</p></li>
+            <li class="step"><span class="num">03</span><h3>Approve</h3><p>See the most the list can cost. You never pay more than that.</p></li>
+            <li class="step"><span class="num">04</span><h3>Resolve</h3><p>SERA finds the organisation and follows its ownership up to a listed company. You can watch the progress.</p></li>
+            <li class="step"><span class="num">05</span><h3>Check</h3><p>Identifiers are checked against public registries, and a separate review step looks at the answer. Then you download the results.</p></li>
+      </ol>
+    </section>
+    <section class="wrap block" id="output">
+      <p class="kicker"><span>06</span> What you get</p>
+      <h2>More than a ticker.</h2>
+      <p class="lede">The same fields for every name, as a download or as JSON through the API.</p>
+      <table class="jobs keep">
+        <thead><tr><th>Field</th><th>What it tells you</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Field">Input type</td><td data-label="What it tells you">Brand, product, company, domain, app or card line</td></tr>
+          <tr><td data-label="Field">Status</td><td data-label="What it tells you">Matched, ambiguous or not found</td></tr>
+          <tr><td data-label="Field">Organisation</td><td data-label="What it tells you">The company directly behind the name</td></tr>
+          <tr><td data-label="Field">Ownership chain</td><td data-label="What it tells you">Every step up to the listed parent</td></tr>
+          <tr><td data-label="Field">Listed company</td><td data-label="What it tells you">Name, Yahoo symbol, ISIN, exchange and LEI</td></tr>
+          <tr><td data-label="Field">Confidence</td><td data-label="What it tells you">A score from 0 to 1. Use it to decide what to review first</td></tr>
+          <tr><td data-label="Field">Sources</td><td data-label="What it tells you">Links you can open and check</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="wrap block" id="unclear">
+      <p class="kicker"><span>07</span> When it isn’t clear</p>
+      <h2>It can say “I don’t know”.</h2>
+      <p class="lede">SERA doesn’t force a guess.</p>
+      <table class="jobs">
+        <thead><tr><th>Result</th><th>What it means</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Result">Matched, listed</td><td data-label="What it means">A listed company was found</td><td data-label="What you get">The full chain and the ticker</td></tr>
+          <tr><td data-label="Result">Matched, not listed</td><td data-label="What it means">The owner is known, but nothing in the chain is listed</td><td data-label="What you get">The chain, and no ticker</td></tr>
+          <tr><td data-label="Result">Ambiguous</td><td data-label="What it means">Several companies share the name</td><td data-label="What you get">Candidates, best first</td></tr>
+          <tr><td data-label="Result">Not found</td><td data-label="What it means">Nothing could be verified</td><td data-label="What you get">No answer and no charge</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="wrap block" id="checks">
+      <p class="kicker"><span>08</span> Checks</p>
+      <h2>Checked against public registries.</h2>
+      <div class="people">
+        <article><p class="status">OpenFIGI</p><h3>Tickers and ISINs</h3><p>Checked against OpenFIGI.</p></article>
+        <article><p class="status">GLEIF</p><h3>Legal names and LEIs</h3><p>Checked against the global LEI register.</p></article>
+        <article><p class="status">Review</p><h3>The whole answer</h3><p>A separate review step looks at it, and sources are linked so you can check them yourself.</p></article>
+      </div>
+      <p class="aside">SERA can still be wrong. Review low-confidence and ambiguous names before you rely on them.</p>
+    </section>
+    <section class="wrap block" id="point-in-time">
+      <p class="kicker"><span>09</span> Point in time <b class="soon">Coming soon</b></p>
+      <h2>Who owned it on that date?</h2>
+      <p class="lede">Today, SERA tells you who owns a name when you run it. Brands get bought and sold, so older data needs the owner at the time. Point in time will let you ask for the owner on a past date.</p>
+      
+    </section>
+    <section class="wrap block" id="use">
+      <p class="kicker"><span>10</span> Ways to use it</p>
+      <h2>Use it where you work.</h2>
+      <div class="people">
+        <article><p class="status">Browser</p><h3>Web app</h3><p>Paste or upload a list, watch the progress and download the results.</p></article>
+        <article><p class="status">Code</p><h3>API</h3><p>Send names and get JSON back.</p></article>
+        <article><p class="status">Assistants</p><h3>MCP server</h3><p>Connect Claude or another AI assistant and ask in plain words.</p></article>
+      </div>
+    </section>
+    <section class="wrap block" id="pricing">
+      <p class="kicker"><span>11</span> Pricing</p>
+      <h2>Pay once for each new name.</h2>
+      <p class="lede">Repeats are free. Names we can’t find are free. You approve the maximum before a list starts.</p>
+      <div class="two"><table class="jobs keep">
+        <thead><tr><th>Names</th><th>Price per new name</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Names">First 5,000</td><td data-label="Price per new name">$0.50</td></tr>
+          <tr><td data-label="Names">5,001 to 10,000</td><td data-label="Price per new name">$0.25</td></tr>
+          <tr><td data-label="Names">After 10,000</td><td data-label="Price per new name">$0.10</td></tr>
+        </tbody>
+      </table><table class="jobs keep">
+        <thead><tr><th>Your list</th><th>Total</th><th>After $50 credit</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Your list">100 names</td><td data-label="Total">$50</td><td data-label="After $50 credit">$0</td></tr>
+          <tr><td data-label="Your list">1,000 names</td><td data-label="Total">$500</td><td data-label="After $50 credit">$450</td></tr>
+          <tr><td data-label="Your list">10,000 names</td><td data-label="Total">$3,750</td><td data-label="After $50 credit">$3,700</td></tr>
+          <tr><td data-label="Your list">25,000 names</td><td data-label="Total">$5,250</td><td data-label="After $50 credit">$5,200</td></tr>
+        </tbody>
+      </table></div>
+      <p class="source">Examples are for a new customer, with every name new and found.</p>
+      <div class="actions"><a class="btn" href="#request">Request access</a></div>
+    </section>
+    <section class="wrap block" id="questions">
+      <p class="kicker"><span>12</span> Questions</p>
+      <h2>Before you ask.</h2>
+      <div class="faq">
+        <details><summary>Does it always return a ticker?</summary><p>No. If nothing in the ownership chain is listed, SERA says so.</p></details>
+        <details><summary>What if a name could mean several companies?</summary><p>You get the candidates, best first.</p></details>
+        <details><summary>Do I pay twice for the same name?</summary><p>No. Each name is charged once per customer.</p></details>
+        <details><summary>Do I need to clean my file first?</summary><p>No. Cleaning is included, and you see the result before the run.</p></details>
+        <details><summary>Can it tell me who owned a brand three years ago?</summary><p>Not yet. Point in time is coming soon. Today an answer reflects what SERA found when it ran.</p></details>
+        <details><summary>Do old answers update when a company is sold?</summary><p>No. An answer stays as it was when it ran.</p></details>
+        <details><summary>Can I sign up now?</summary><p>Access is by invitation. Send a request below.</p></details>
+      </div>
+    </section>
+    <section class="wrap block" id="request">
+      <p class="kicker"><span>13</span> Request</p>
+      <h2>Have a list of names?</h2>
+      <p class="lede">Tell us what is in it and roughly how long it is. We’ll reply by email.</p>
+      <form id="request-form" action="https://formspree.io/f/meewpedw" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="interest">I’m interested in</label>
+            <select id="interest" name="interest"><option selected>SERA</option><option>Data Readiness Report</option><option>Signal Check</option><option>Not sure yet</option></select>
+          </div>
+          <div class="field">
+            <label for="data">What kind of names?</label>
+            <input id="data" name="data" type="text" placeholder="Brands, card lines, web addresses">
+          </div>
+          <div class="field">
+            <label for="size">How many names, roughly?</label>
+            <input id="size" name="size" type="text" placeholder="5,000">
+          </div>
+        </div>
+        <button class="btn" type="submit">Request access</button>
+        <p class="form-note" id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you.</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
