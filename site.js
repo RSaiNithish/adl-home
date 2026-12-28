@@ -10,7 +10,7 @@
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (button.disabled) return;
-    const waitlist = ["Data Readiness Report", "Signal Check"].includes(form.elements.interest.value);
+    const waitlist = form.elements.interest.value === "Data Readiness Report";
     button.disabled = true;
     button.textContent = "Sending";
     message.className = "form-note";

@@ -965,3 +965,5 @@ footer {
 .nav-links small { display: none; margin-left: 4px; color: var(--copper); font-size: 11px; }
 .nav-panel small { margin-left: 8px; color: var(--copper); font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
 @media (min-width: 1100px) { .nav-links small { display: inline; } }
+.people.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 980px) { .people.pair { grid-template-columns: minmax(0, 1fr); } }
