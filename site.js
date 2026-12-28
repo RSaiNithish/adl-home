@@ -161,6 +161,7 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       chain: [["Mars, Incorporated", "Private", "54930073HKEO6GZBSS03"]],
       source: "https://en.wikipedia.org/wiki/Snickers"
     },
+    { input: "Tzembolic Harwick Supplies", sent: "Invented name", notFound: true },
     {
       input: "CHIPOTLE 1234 AUSTIN TX", sent: "Card line", type: "Brand", confidence: "0.93",
       chain: [["Chipotle Mexican Grill, Inc.", "Public"]],
@@ -242,6 +243,16 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       });
       list.append(el("p", "memo-foot", "SERA doesn’t pick one for you. The number is its confidence in each candidate."));
       out.replaceChildren(mast, el("div", "memo-rules"), list);
+      return;
+    }
+    if (answer.notFound) {
+      const none = el("div", "demo-answer");
+      const head = el("div", "memo-verdict unclear");
+      head.append(el("p", "", answer.input), el("strong", "", "Not found"),
+        el("p", "rule-id", "No company, no ticker"));
+      none.append(head, row("Status", "not found"), row("Charge", "None"),
+        el("p", "memo-foot", "We made this name up. SERA couldn’t verify anything, so it gave no answer."));
+      out.replaceChildren(mast, el("div", "memo-rules"), none);
       return;
     }
     const chain = el("ol");
