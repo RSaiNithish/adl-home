@@ -1,5 +1,5 @@
-// The SERA app's address. Set it here once it is final and "Sign in" links appear.
-const SERA_APP_URL = "";
+// The SERA app's address, used by every "Sign in" link. Change it only here.
+const SERA_APP_URL = "https://sera.alldatalabs.in";
 
 (function () {
   const header = document.querySelector(".site-header");
