@@ -960,3 +960,5 @@ footer {
 @media (max-width: 860px) {
   .jobs.keep td:first-child { overflow-wrap: normal; }
 }
+.form-alt { margin: 20px 0 0; color: var(--soft); }
+.form-alt a, .foot a { color: var(--ink); text-underline-offset: 3px; }

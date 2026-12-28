@@ -25,11 +25,11 @@
         message.classList.add("ok");
         form.reset();
       } else {
-        message.textContent = "Something went wrong. Try again.";
+        message.textContent = "Something went wrong. Try again, or email info@alldatalabs.in.";
         message.classList.add("bad");
       }
     } catch (error) {
-      message.textContent = "Network error. Try again.";
+      message.textContent = "Network error. Try again, or email info@alldatalabs.in.";
       message.classList.add("bad");
     }
     button.disabled = false;
