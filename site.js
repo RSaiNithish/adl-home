@@ -10,6 +10,7 @@
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (button.disabled) return;
+    const waitlist = ["Data Readiness Report", "Signal Check"].includes(form.elements.interest.value);
     button.disabled = true;
     button.textContent = "Sending";
     message.className = "form-note";
@@ -21,7 +22,9 @@
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
       });
       if (response.ok) {
-        message.textContent = "Received. We’ll reply by email.";
+        message.textContent = waitlist
+          ? "You’re on the list. We’ll email you when it opens."
+          : "Received. We’ll reply by email.";
         message.classList.add("ok");
         form.reset();
       } else {

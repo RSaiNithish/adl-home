@@ -962,3 +962,6 @@ footer {
 }
 .form-alt { margin: 20px 0 0; color: var(--soft); }
 .form-alt a, .foot a { color: var(--ink); text-underline-offset: 3px; }
+.nav-links small { display: none; margin-left: 4px; color: var(--copper); font-size: 11px; }
+.nav-panel small { margin-left: 8px; color: var(--copper); font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
+@media (min-width: 1100px) { .nav-links small { display: inline; } }
