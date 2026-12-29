@@ -75,10 +75,10 @@
       <p class="lede">Ray-Ban belongs to EssilorLuxottica, which trades in Paris as EL.PA. Here is how to get there from any brand in your data.</p>
       <p class="byline">All Data Labs · <time datetime="2026-12-29">29 December 2026</time> · 3 min read</p>
       <div class="prose">
-<p>Ray-Ban is owned by Luxottica Group, whose listed parent is EssilorLuxottica, ticker EL.PA. To map brand names to stock tickers, you do the same thing for every name in your data: clean it, find its owner, and follow the ownership up to a company that is listed.</p>
+<p>Ray-Ban is owned by Luxottica Group, whose listed parent is EssilorLuxottica, ticker EL.PA. To map brand names to stock tickers, you do the same thing for every name in your data: clean it, find its owner, and follow the ownership up to a company that is listed. Data teams call this ticker mapping, or tickerization.</p>
 <p>If you sell card spending, web traffic or app data to funds, your buyer needs this before anything else. A fund trades companies, so a row that says “Ray-Ban” is no use to it until it also says EL.PA.</p>
 <h2>What does a finished mapping look like?</h2>
-<p>Here are five real examples. The owners and tickers come from SERA, our mapping tool.</p>
+<p>Here are five real examples. The owners and tickers come from <a href="../sera.html">SERA</a>, our tickerization tool.</p>
 <table class="jobs data post-table"><thead><tr><th>In your data</th><th>Clean name</th><th>Owner</th><th>Listed parent</th><th>Ticker</th></tr></thead><tbody><tr><td data-label="In your data">Ray-Ban</td><td data-label="Clean name">Ray-Ban</td><td data-label="Owner">Luxottica Group</td><td data-label="Listed parent">EssilorLuxottica</td><td data-label="Ticker">EL.PA</td></tr><tr><td data-label="In your data">CHIPOTLE 1234 AUSTIN TX</td><td data-label="Clean name">Chipotle</td><td data-label="Owner">Chipotle Mexican Grill</td><td data-label="Listed parent">Chipotle Mexican Grill</td><td data-label="Ticker">CMG</td></tr><tr><td data-label="In your data">https://www.zappos.com/womens-shoes</td><td data-label="Clean name">zappos.com</td><td data-label="Owner">Zappos.com LLC</td><td data-label="Listed parent">Amazon.com</td><td data-label="Ticker">AMZN</td></tr><tr><td data-label="In your data">Candy Crush Saga</td><td data-label="Clean name">Candy Crush Saga</td><td data-label="Owner">King, then Activision Blizzard</td><td data-label="Listed parent">Microsoft</td><td data-label="Ticker">MSFT</td></tr><tr><td data-label="In your data">SNICKERS</td><td data-label="Clean name">Snickers</td><td data-label="Owner">Mars, Incorporated</td><td data-label="Listed parent">None: Mars is private</td><td data-label="Ticker">–</td></tr></tbody></table>
 <h2>How do you clean a merchant name?</h2>
 <p>Raw names are messy. A card line can carry a payment prefix, a store number and a city around the part you want. A web address can carry a whole page path. Keep the name and drop the rest.</p>
@@ -101,7 +101,7 @@
 <h2>What should you give a buyer?</h2>
 <p>One row for each name, with:</p>
 <ul><li>the name as it appears in your data, and the cleaned version</li><li>the listed company, its ticker, exchange and ISIN</li><li>each step of the ownership chain, with a source</li><li>a status: matched, owned by a private company, unclear, or not found</li><li>the date you did the mapping</li></ul>
-<p>For a few dozen names, a spreadsheet and an afternoon will do. For thousands, it takes a long time, and that is why we built <a href="../sera.html">SERA</a>.</p>
+<p>For a few dozen names, a spreadsheet and an afternoon will do. For thousands, it takes a long time, and that is why we built <a href="../sera.html">SERA</a>. It tickerizes a whole list at once and shows the sources for each match.</p>
 </div>
       <aside class="post-next"><p>See ten saved answers, including Delta and Snickers.</p><div class="actions"><a class="btn" href="../sera.html#demo">Open the SERA demo</a><a class="link" href="../sera.html#request">Request access</a></div></aside>
     </article>

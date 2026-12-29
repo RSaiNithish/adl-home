@@ -11,11 +11,11 @@
       }
     } catch (e) {}
   </script>
-  <title>SERA | From any name to the listed company behind it</title>
-  <meta name="description" content="Give SERA a brand, product, company, web address, app or card line. Get the listed company, the ownership chain and the sources.">
+  <title>SERA: tickerization for brands, products and card lines</title>
+  <meta name="description" content="SERA is a tickerization tool. It maps brands, products, web addresses and card lines to the listed company and ticker, with the ownership chain and sources.">
   <link rel="canonical" href="https://alldatalabs.in/sera">
-  <meta property="og:title" content="SERA | From any name to the listed company behind it">
-  <meta property="og:description" content="Give SERA a brand, product, company, web address, app or card line. Get the listed company, the ownership chain and the sources.">
+  <meta property="og:title" content="SERA: tickerization for brands, products and card lines">
+  <meta property="og:description" content="SERA is a tickerization tool. It maps brands, products, web addresses and card lines to the listed company and ticker, with the ownership chain and sources.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alldatalabs.in/sera">
   <meta property="og:image" content="https://alldatalabs.in/og.png">
@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=a7eaa7e67b">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SERA", "alternateName": "Semantic Entity Relationship Agent", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://alldatalabs.in/sera", "description": "SERA is a tickerization tool. It maps brands, products, web addresses and card lines to the listed company and ticker, with the ownership chain and sources.", "publisher": {"@type": "Organization", "name": "All Data Labs", "url": "https://alldatalabs.in/"}}</script>
 </head>
 <body>
   <svg class="grain" aria-hidden="true">
@@ -79,7 +80,7 @@
     <div class="wrap page-hero">
       <p class="kicker"><span>01</span> SERA · Semantic Entity Relationship Agent</p>
       <h1>Who owns this name, and what is the ticker?</h1>
-      <p class="lede">Give SERA a product, brand, company, web address, app or raw card line. It returns the closest listed company, the ownership chain that leads there, and links to the sources.</p>
+      <p class="lede">SERA is a tickerization tool: it maps the names in your data to stock tickers. Give it a product, brand, company, web address, app or raw card line. It returns the closest listed company, the ownership chain that leads there, and links to the sources.</p>
       <div class="actions"><a class="btn" href="#demo">Try the demo</a><a class="link" href="#request">Request access</a><a class="link" data-sera-app hidden>Sign in</a></div>
       <p class="source">Access is by invitation. New customers start with $50 of credit, enough for 100 names.</p>
     </div>
@@ -233,6 +234,7 @@
       <p class="kicker"><span>12</span> Questions</p>
       <h2>Before you ask.</h2>
       <div class="faq">
+        <details><summary>What is tickerization?</summary><p>Tickerization, also called ticker mapping, means linking each name in a dataset to the listed company behind it and that company’s ticker. SERA does this for brands, products, companies, web addresses, apps and card lines.</p></details>
         <details><summary>Why not just ask ChatGPT or Claude?</summary><p>For a few names, you can. For a list, you’d have to write the prompts, run them, and check every ticker yourself. SERA checks tickers and ISINs against OpenFIGI and company names against the global LEI register, gives you the same fields for every name, and shows the most it can cost before you start.</p></details>
         <details><summary>Does it always return a ticker?</summary><p>No. If nothing in the ownership chain is listed, SERA says so.</p></details>
         <details><summary>What if a name could mean several companies?</summary><p>You get the candidates, best first.</p></details>
