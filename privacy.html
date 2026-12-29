@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090908">
+  <script>
+    try {
+      if (localStorage.getItem("adl-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <title>Privacy | All Data Labs</title>
+  <meta name="description" content="What All Data Labs collects through this website and SERA, what it keeps, what it deletes, and who can see it.">
+  <link rel="canonical" href="https://alldatalabs.in/privacy">
+  <meta property="og:title" content="Privacy | All Data Labs">
+  <meta property="og:description" content="What All Data Labs collects through this website and SERA, what it keeps, what it deletes, and who can see it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alldatalabs.in/privacy">
+  <meta property="og:image" content="https://alldatalabs.in/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="All Data Labs: Get your data ready for investors.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo-dark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=edf7019008">
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img class="logo-for-dark" src="logo-dark.png" alt="" width="34" height="34">
+        <img class="logo-for-light" src="logo-light.png" alt="" width="34" height="34">
+        <span>All Data Labs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="sera.html">SERA</a></li>
+        <li><a href="data-readiness.html">Readiness Report <small>Soon</small></a></li>
+        <li><a href="sera.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="bar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
+        <a class="btn btn-small" href="sera.html#request">Request access</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="sera.html">SERA</a>
+    <a href="data-readiness.html">Readiness Report <small>Soon</small></a>
+    <a href="sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="sera.html#request">Request access</a>
+  </nav>
+
+
+  <main id="top">
+    <article class="wrap post">
+      <h1>Privacy</h1>
+      <p class="lede">What we collect, what we keep, what we delete and who can see it.</p>
+      <p class="byline">Last updated 29 December 2026</p>
+      <div class="prose"><h2>When you send us a form</h2>
+<p>We receive your work email and whatever you type in the form. We use it only to reply to you, or to tell you when a product you asked about opens. Only our team can see it. We don’t add you to a mailing list.</p>
+<h2>When you use SERA</h2>
+<p>You upload a file or paste names. SERA uses the column of names you choose, plus any extra columns you pick to help it.</p>
+<h3>What we delete</h3>
+<ul><li>Your file’s name and the columns you didn’t pick are deleted 24 hours after your run ends.</li><li>A list that is priced but never started is deleted after 7 days, names included.</li></ul>
+<h3>What we keep</h3>
+<ul><li>The names you ran, the extra columns you picked, and the answers. This includes names you look up in features we are testing.</li><li>A record of lookups and billing.</li></ul>
+<p>We keep these so you can get your results again and aren’t charged twice for the same name. An answer can be corrected later. When it is, you see the date and the answer before it.</p>
+<h3>Who can see it</h3>
+<p>Our staff can see the names you look up and the answers, to support you and to fix wrong answers. Our staff tools don’t show your file’s name or the columns you didn’t pick.</p>
+<h3>Outside services</h3>
+<p>To research a new name, SERA sends it, with any extra columns you picked, to outside AI and search services. It also checks companies against public registries. Other providers run our hosting and sign-in.</p>
+<h3>Backups</h3>
+<p>Backups are deleted after 30 days. New backups leave out your file’s name and the columns you didn’t pick.</p>
+<h3>What you should not upload</h3>
+<p>Please don’t upload personal or confidential information. SERA only needs the names.</p>
+<h2>When you visit this website</h2>
+<p>Cloudflare hosts the site and measures visits. Google supplies the fonts. Formspree delivers our forms. Your browser remembers whether you chose the light or dark theme.</p>
+<h2>What we don’t do</h2>
+<p>We don’t sell your details.</p>
+<h2>Deleting your account</h2>
+<p>Write to <a href="mailto:info@alldatalabs.in">info@alldatalabs.in</a>. We then delete your lists, runs, lookups, histories, reports, credits, organisation and API keys, and the sign-in accounts of people who belong to no other organisation. Backups lose them within 30 days.</p>
+<p>Some things stay. For our books, we keep the amounts charged each month, with your organisation’s name and the date it was deleted. We also keep the answers about brands and companies, including the name as you typed it. If you reported a wrong answer and suggested the right company or ticker, we keep that suggestion too. The answers and suggestions don’t say who asked.</p>
+<h2>Questions</h2>
+<p>To ask what we hold about you, or to delete something you sent through a form, write to <a href="mailto:info@alldatalabs.in">info@alldatalabs.in</a>.</p></div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you, or to tell you when a product you asked about opens.</p>
+      <p><a href="blog.html">Blog</a></p>
+      <p><a href="privacy.html">Privacy</a></p>
+      <p><a href="mailto:info@alldatalabs.in">info@alldatalabs.in</a></p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=a6201fd96b"></script>
+</body>
+</html>

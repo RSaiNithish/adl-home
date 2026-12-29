@@ -1005,3 +1005,4 @@ footer {
 }
 .tier-note a { color: var(--ink); text-underline-offset: 3px; }
 .nb { white-space: nowrap; }
+.prose h3 { margin: 1.5em 0 0.4em; font-family: var(--sans); font-size: 1.1rem; font-weight: 600; }
