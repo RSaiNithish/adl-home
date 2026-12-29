@@ -154,6 +154,13 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       source: "https://www.essilorluxottica.com/en/group/history/"
     },
     {
+      input: "Toys R Us", sent: "Brand", type: "Brand", confidence: "Medium",
+      reason: "The review agreed, but the owner isn’t confirmed in the company registry.",
+      note: "SERA found the owner, but the registry didn’t confirm it, so check it before you rely on it.",
+      chain: [["Toys \"R\" Us, Inc.", "Private"], ["Tru Kids, Inc.", "Private"], ["WHP Global, LLC", "Private"]],
+      source: "https://en.wikipedia.org/wiki/Toys_%22R%22_Us"
+    },
+    {
       input: "DELTA", sent: "Unclear name",
       candidates: [
         ["Delta Air Lines, Inc.", "DAL", "US2473617023", "NYSE"],
@@ -276,15 +283,17 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
     result.append(verdict, row("Status", "ok"));
     if (answer.symbol) result.append(row("ISIN", answer.isin), row("Exchange", answer.exchange));
     const confidence = row("Confidence", answer.confidence);
-    confidence.firstChild.append(el("div", "sub", answer.symbol
+    if (answer.confidence === "Medium") confidence.lastChild.classList.add("warn");
+    confidence.firstChild.append(el("div", "sub", answer.reason || (answer.symbol
       ? "Ticker and ISIN confirmed, and the review agreed."
-      : "Owner found in the company registry, and the review agreed."));
+      : "Owner found in the company registry, and the review agreed.")));
     result.append(confidence);
     if (answer.source) {
       const link = el("a", "", new URL(answer.source).hostname.replace(/^www\./, ""));
       link.href = answer.source;
       result.append(row("Source", link));
     }
+    if (answer.note) result.append(el("p", "memo-foot", answer.note));
     out.replaceChildren(mast, el("div", "memo-rules"), chain, result);
   }
   answers.forEach(function (answer) {
