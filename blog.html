@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090908">
+  <script>
+    try {
+      if (localStorage.getItem("adl-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <title>Blog | All Data Labs</title>
+  <meta name="description" content="Plain-English guides for data vendors who sell to investors.">
+  <link rel="canonical" href="https://alldatalabs.in/blog">
+  <meta property="og:title" content="Blog">
+  <meta property="og:description" content="Plain-English guides for data vendors who sell to investors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alldatalabs.in/blog">
+  <meta property="og:image" content="https://alldatalabs.in/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="All Data Labs: Get your data ready for investors.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo-dark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=d2ba985b44">
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img class="logo-for-dark" src="logo-dark.png" alt="" width="34" height="34">
+        <img class="logo-for-light" src="logo-light.png" alt="" width="34" height="34">
+        <span>All Data Labs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="sera.html">SERA</a></li>
+        <li><a href="data-readiness.html">Readiness Report <small>Soon</small></a></li>
+        <li><a href="sera.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="bar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
+        <a class="btn btn-small" href="sera.html#request">Request access</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="sera.html">SERA</a>
+    <a href="data-readiness.html">Readiness Report <small>Soon</small></a>
+    <a href="sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="sera.html#request">Request access</a>
+  </nav>
+
+
+  <main id="top">
+    <div class="wrap page-hero">
+      <h1>Blog</h1>
+      <p class="lede">Plain-English guides for data vendors who sell to investors.</p>
+      <div class="posts">
+        <article><p class="byline"><time datetime="2026-12-29">29 December 2026</time> · 3 min read</p><h2><a href="blog/map-brand-names-to-stock-tickers.html">Who owns Ray-Ban? How to map brand names to stock tickers</a></h2><p>Ray-Ban belongs to EssilorLuxottica, which trades in Paris as EL.PA. Here is how to get there from any brand in your data.</p></article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you, or to tell you when a product you asked about opens.</p>
+      <p><a href="blog.html">Blog</a></p>
+      <p><a href="mailto:info@alldatalabs.in">info@alldatalabs.in</a></p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=ff16e43fd6"></script>
+</body>
+</html>

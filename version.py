@@ -8,11 +8,11 @@ import glob, hashlib, os, re, sys
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 stale = []
-for page in sorted(glob.glob("*.html")):
+for page in sorted(glob.glob("**/*.html", recursive=True)):
     old = new = open(page, encoding="utf-8").read()
     for name in ("site.js", "styles.css"):
         tag = hashlib.sha256(open(name, "rb").read()).hexdigest()[:10]
-        new, count = re.subn(r'((?:src|href)="/?%s)(?:\?v=\w+)?"' % re.escape(name), r'\g<1>?v=%s"' % tag, new)
+        new, count = re.subn(r'((?:src|href)="(?:/|\.\./)?%s)(?:\?v=\w+)?"' % re.escape(name), r'\g<1>?v=%s"' % tag, new)
         if count != 1:
             sys.exit(f"{page}: expected one link to {name}, found {count}")
     if new != old:

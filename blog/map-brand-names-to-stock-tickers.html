@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090908">
+  <script>
+    try {
+      if (localStorage.getItem("adl-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <title>How to map brand names to stock tickers</title>
+  <meta name="description" content="Learn how to map brand names to stock tickers: clean the name, trace the owner, handle private and unclear names, and avoid using the wrong year’s owner.">
+  <link rel="canonical" href="https://alldatalabs.in/blog/map-brand-names-to-stock-tickers">
+  <meta property="og:title" content="Who owns Ray-Ban? How to map brand names to stock tickers">
+  <meta property="og:description" content="Learn how to map brand names to stock tickers: clean the name, trace the owner, handle private and unclear names, and avoid using the wrong year’s owner.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alldatalabs.in/blog/map-brand-names-to-stock-tickers">
+  <meta property="og:image" content="https://alldatalabs.in/og-map-brand-names-to-stock-tickers.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to map brand names to stock tickers">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../logo-dark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=d2ba985b44">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Who owns Ray-Ban? How to map brand names to stock tickers", "description": "Learn how to map brand names to stock tickers: clean the name, trace the owner, handle private and unclear names, and avoid using the wrong year’s owner.", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "All Data Labs", "url": "https://alldatalabs.in/"}, "publisher": {"@type": "Organization", "name": "All Data Labs", "url": "https://alldatalabs.in/"}, "image": "https://alldatalabs.in/og-map-brand-names-to-stock-tickers.png", "mainEntityOfPage": "https://alldatalabs.in/blog/map-brand-names-to-stock-tickers"}</script>
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html">
+        <img class="logo-for-dark" src="../logo-dark.png" alt="" width="34" height="34">
+        <img class="logo-for-light" src="../logo-light.png" alt="" width="34" height="34">
+        <span>All Data Labs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../sera.html">SERA</a></li>
+        <li><a href="../data-readiness.html">Readiness Report <small>Soon</small></a></li>
+        <li><a href="../sera.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="bar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
+        <a class="btn btn-small" href="../sera.html#request">Request access</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="../sera.html">SERA</a>
+    <a href="../data-readiness.html">Readiness Report <small>Soon</small></a>
+    <a href="../sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="../sera.html#request">Request access</a>
+  </nav>
+
+
+  <main id="top">
+    <article class="wrap post">
+      <p class="kicker"><a href="../blog.html">Blog</a></p>
+      <h1>Who owns Ray-Ban? How to map brand names to stock tickers</h1>
+      <p class="lede">Ray-Ban belongs to EssilorLuxottica, which trades in Paris as EL.PA. Here is how to get there from any brand in your data.</p>
+      <p class="byline">All Data Labs · <time datetime="2026-12-29">29 December 2026</time> · 3 min read</p>
+      <div class="prose">
+<p>Ray-Ban is owned by Luxottica Group, whose listed parent is EssilorLuxottica, ticker EL.PA. To map brand names to stock tickers, you do the same thing for every name in your data: clean it, find its owner, and follow the ownership up to a company that is listed.</p>
+<p>If you sell card spending, web traffic or app data to funds, your buyer needs this before anything else. A fund trades companies, so a row that says “Ray-Ban” is no use to it until it also says EL.PA.</p>
+<h2>What does a finished mapping look like?</h2>
+<p>Here are five real examples. The owners and tickers come from SERA, our mapping tool.</p>
+<table class="jobs data post-table"><thead><tr><th>In your data</th><th>Clean name</th><th>Owner</th><th>Listed parent</th><th>Ticker</th></tr></thead><tbody><tr><td data-label="In your data">Ray-Ban</td><td data-label="Clean name">Ray-Ban</td><td data-label="Owner">Luxottica Group</td><td data-label="Listed parent">EssilorLuxottica</td><td data-label="Ticker">EL.PA</td></tr><tr><td data-label="In your data">CHIPOTLE 1234 AUSTIN TX</td><td data-label="Clean name">Chipotle</td><td data-label="Owner">Chipotle Mexican Grill</td><td data-label="Listed parent">Chipotle Mexican Grill</td><td data-label="Ticker">CMG</td></tr><tr><td data-label="In your data">https://www.zappos.com/womens-shoes</td><td data-label="Clean name">zappos.com</td><td data-label="Owner">Zappos.com LLC</td><td data-label="Listed parent">Amazon.com</td><td data-label="Ticker">AMZN</td></tr><tr><td data-label="In your data">Candy Crush Saga</td><td data-label="Clean name">Candy Crush Saga</td><td data-label="Owner">King, then Activision Blizzard</td><td data-label="Listed parent">Microsoft</td><td data-label="Ticker">MSFT</td></tr><tr><td data-label="In your data">SNICKERS</td><td data-label="Clean name">Snickers</td><td data-label="Owner">Mars, Incorporated</td><td data-label="Listed parent">None: Mars is private</td><td data-label="Ticker">–</td></tr></tbody></table>
+<h2>How do you clean a merchant name?</h2>
+<p>Raw names are messy. A card line can carry a payment prefix, a store number and a city around the part you want. A web address can carry a whole page path. Keep the name and drop the rest.</p>
+<p>In <code>CHIPOTLE 1234 AUSTIN TX</code>, only the first word identifies the company. Keep the original line next to your cleaned version, so you can check your work later.</p>
+<h2>How do you find the listed parent company?</h2>
+<p>Find the company that runs the brand, then ask who owns that company, and repeat. Annual reports usually list the main brands and subsidiaries, and the company’s own website often has a history page.</p>
+<p>If you stop too early, you get a correct company and no ticker. Luxottica Group is a good example: it’s the right owner of Ray-Ban, but it isn’t listed. Write down each step so that someone else can follow it.</p>
+<h2>What if one name fits several companies?</h2>
+<p>“Delta” could be Delta Air Lines. It could also be Delta Electronics in Taiwan, Delta Galil in Israel, or Delta Faucet, which belongs to Masco. All four lead to a listed company.</p>
+<p>The rest of your data may settle it. If the purchase was a plane ticket, you have your answer. If nothing settles it, mark the name as unclear. People look into a blank. They rarely look into a wrong ticker, and it quietly adds one company’s sales to another’s.</p>
+<h2>What if the owner is private?</h2>
+<p>Snickers belongs to Mars, Incorporated, which is private. The right answer is “Mars, not listed”. Don’t fill the gap with something close, because a buyer who finds one forced match will start to doubt the others.</p>
+<p>Keep “owned by a private company” separate from “not found”. They tell a buyer different things.</p>
+<h2>Does the owner change over time?</h2>
+<p>Yes, and this is where many mappings go wrong. King, which makes Candy Crush, was listed in New York until <a href="https://www.sec.gov/Archives/edgar/data/0000718877/000110465916101119/a16-5034_1ex99d1.htm">Activision Blizzard bought it in February 2016</a>. Activision Blizzard was then the listed owner until <a href="https://blogs.microsoft.com/blog/2023/10/13/welcoming-the-legendary-teams-at-activision-blizzard-king-to-team-xbox/">Microsoft bought that company in October 2023</a>.</p>
+<p>So Candy Crush has had three right tickers: one in 2015, another in 2020 and a third in 2024. If you use today’s owner for every row, you credit Microsoft with sales it didn’t have.</p>
+<p>SERA doesn’t solve this yet. It tells you who owns a name when you run it, not who owned it on a past date. We plan to add that. Until then, check ownership changes yourself for any brand with a long history in your data.</p>
+<h2>Is a ticker enough?</h2>
+<p>Not on its own. The same letters can mean different companies on different exchanges, and a ticker can be reused after a company leaves the market. Add the exchange, and an ISIN if you have it. An ISIN identifies the exact share.</p>
+<h2>What should you give a buyer?</h2>
+<p>One row for each name, with:</p>
+<ul><li>the name as it appears in your data, and the cleaned version</li><li>the listed company, its ticker, exchange and ISIN</li><li>each step of the ownership chain, with a source</li><li>a status: matched, owned by a private company, unclear, or not found</li><li>the date you did the mapping</li></ul>
+<p>For a few dozen names, a spreadsheet and an afternoon will do. For thousands, it takes a long time, and that is why we built <a href="../sera.html">SERA</a>.</p>
+</div>
+      <aside class="post-next"><p>See ten saved answers, including Delta and Snickers.</p><div class="actions"><a class="btn" href="../sera.html#demo">Open the SERA demo</a><a class="link" href="../sera.html#request">Request access</a></div></aside>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you, or to tell you when a product you asked about opens.</p>
+      <p><a href="../blog.html">Blog</a></p>
+      <p><a href="mailto:info@alldatalabs.in">info@alldatalabs.in</a></p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+  <script src="../site.js?v=ff16e43fd6"></script>
+</body>
+</html>
