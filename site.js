@@ -145,7 +145,7 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
   // "sent" is what the visitor sees we sent; "type" is what SERA said it was.
   const answers = [
     {
-      input: "Ray-Ban", sent: "Brand", type: "Brand", confidence: "0.95",
+      input: "Ray-Ban", sent: "Brand", type: "Brand", confidence: "High",
       chain: [
         ["Luxottica Group S.p.A.", "Private", "549300I1NMOBS4B1LT88"],
         ["EssilorLuxottica Société anonyme", "Public", "549300M3VH1A3ER1TB49"]
@@ -156,26 +156,26 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
     {
       input: "DELTA", sent: "Unclear name",
       candidates: [
-        ["Delta Air Lines, Inc.", "DAL", "US2473617023", "New York Stock Exchange", "0.50"],
-        ["Delta Electronics, Inc.", "2308.TW", "TW0002308004", "Taiwan Stock Exchange", "0.25"],
-        ["Delta Faucet Company → Masco Corporation", "MAS", "US5745991068", "New York Stock Exchange", "0.15"],
-        ["Delta Galil Industries Ltd.", "DELG.TA", "", "Tel Aviv Stock Exchange", "0.10"]
+        ["Delta Air Lines, Inc.", "DAL", "US2473617023", "NYSE"],
+        ["Delta Electronics, Inc.", "2308.TW", "TW0002308004", "Taiwan Stock Exchange"],
+        ["Delta Faucet Company → Masco Corporation", "MAS", "US5745991068", "NYSE"],
+        ["Delta Galil Industries Ltd.", "DELG.TA", "", "Tel Aviv Stock Exchange"]
       ]
     },
     {
-      input: "SNICKERS", sent: "Brand", type: "Brand", confidence: "0.95",
+      input: "SNICKERS", sent: "Brand", type: "Brand", confidence: "High",
       chain: [["Mars, Incorporated", "Private", "54930073HKEO6GZBSS03"]],
       source: "https://en.wikipedia.org/wiki/Snickers"
     },
     { input: "Tzembolic Harwick Supplies", sent: "Invented name", notFound: true },
     {
-      input: "CHIPOTLE 1234 AUSTIN TX", sent: "Card line", type: "Brand", confidence: "0.93",
+      input: "CHIPOTLE 1234 AUSTIN TX", sent: "Card line", type: "Brand", confidence: "High",
       chain: [["Chipotle Mexican Grill, Inc.", "Public"]],
-      symbol: "CMG", isin: "US1696561059", exchange: "New York Stock Exchange",
+      symbol: "CMG", isin: "US1696561059", exchange: "NYSE",
       source: "https://finance.yahoo.com/quote/CMG/"
     },
     {
-      input: "https://www.zappos.com/womens-shoes", sent: "Web address", type: "Domain", confidence: "0.95",
+      input: "https://www.zappos.com/womens-shoes", sent: "Web address", type: "Domain", confidence: "High",
       chain: [
         ["Zappos.com LLC", "Private"],
         ["Amazon.com, Inc.", "Public", "ZXTILKJKG63JELOEG630"]
@@ -184,31 +184,31 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       source: "https://www.zappos.com/c/about"
     },
     {
-      input: "Candy Crush Saga", sent: "Product", type: "Product", confidence: "0.93",
+      input: "Candy Crush Saga", sent: "Product", type: "Product", confidence: "High",
       chain: [
         ["King Digital Entertainment Limited", "Private"],
         ["Activision Blizzard, Inc.", "Private"],
         ["Microsoft Corporation", "Public"]
       ],
-      symbol: "MSFT", isin: "US5949181045", exchange: "Nasdaq Global Select Market",
+      symbol: "MSFT", isin: "US5949181045", exchange: "Nasdaq",
       source: "https://en.wikipedia.org/wiki/King_(company)"
     },
     {
-      input: "AirPods", sent: "Product", type: "Product", confidence: "0.97",
+      input: "AirPods", sent: "Product", type: "Product", confidence: "High",
       chain: [["Apple Inc.", "Public", "HWUPKR0MPOU8FGXBT394"]],
-      symbol: "AAPL", isin: "US0378331005", exchange: "NASDAQ",
+      symbol: "AAPL", isin: "US0378331005", exchange: "Nasdaq",
       source: "https://www.nasdaq.com/market-activity/stocks/aapl"
     },
     {
-      input: "STARBUCKS", sent: "Brand", type: "Brand", confidence: "0.97",
+      input: "STARBUCKS", sent: "Brand", type: "Brand", confidence: "High",
       chain: [["Starbucks Corporation", "Public", "OQSJ1DU9TAOC51A47K68"]],
       symbol: "SBUX", isin: "US8552441094", exchange: "Nasdaq",
       source: "https://finance.yahoo.com/quote/SBUX/"
     },
     {
-      input: "KROGER", sent: "Company", type: "Company", confidence: "0.97",
+      input: "KROGER", sent: "Company", type: "Company", confidence: "High",
       chain: [["The Kroger Co.", "Public", "6CPEOKI6OYJ13Q6O7870"]],
-      symbol: "KR", isin: "US5010441013", exchange: "New York Stock Exchange",
+      symbol: "KR", isin: "US5010441013", exchange: "NYSE",
       source: "https://finance.yahoo.com/quote/KR/"
     }
   ];
@@ -240,14 +240,14 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       const list = el("div", "demo-answer");
       const head = el("div", "memo-verdict unclear");
       head.append(el("p", "", answer.input), el("strong", "", "Ambiguous"),
-        el("p", "rule-id", answer.candidates.length + " candidates, best first"));
+        el("p", "rule-id", answer.candidates.length + " candidates, most likely first"));
       list.append(head);
       answer.candidates.forEach(function (c) {
-        const item = row(c[0], c[4]);
+        const item = row(c[0], "");
         item.firstChild.append(el("div", "sub", c.slice(1, 4).filter(Boolean).join(" · ")));
         list.append(item);
       });
-      list.append(el("p", "memo-foot", "SERA doesn’t pick one for you. The number is its confidence in each candidate."));
+      list.append(el("p", "memo-foot", "SERA doesn’t pick one for you. An unclear name has no confidence level."));
       out.replaceChildren(mast, el("div", "memo-rules"), list);
       return;
     }
@@ -275,7 +275,11 @@ const SERA_APP_URL = "https://sera.alldatalabs.in";
       el("p", "rule-id", answer.symbol ? answer.chain[answer.chain.length - 1][0] : "No listed company in the chain, so no ticker"));
     result.append(verdict, row("Status", "ok"));
     if (answer.symbol) result.append(row("ISIN", answer.isin), row("Exchange", answer.exchange));
-    result.append(row("Confidence", answer.confidence));
+    const confidence = row("Confidence", answer.confidence);
+    confidence.firstChild.append(el("div", "sub", answer.symbol
+      ? "Ticker and ISIN confirmed, and the review agreed."
+      : "Owner found in the company registry, and the review agreed."));
+    result.append(confidence);
     if (answer.source) {
       const link = el("a", "", new URL(answer.source).hostname.replace(/^www\./, ""));
       link.href = answer.source;
