@@ -1004,3 +1004,4 @@ footer {
   .jobs.post-table :is(th, td):nth-child(5) { display: table-cell; }
 }
 .tier-note a { color: var(--ink); text-underline-offset: 3px; }
+.nb { white-space: nowrap; }
