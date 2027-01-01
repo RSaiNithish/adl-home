@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090908">
+  <script>
+    try {
+      if (localStorage.getItem("adl-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <title>Alternative data due diligence: a vendor’s checklist</title>
+  <meta name="description" content="Use this alternative data due diligence checklist to fix what a hedge fund will question first: company mapping, history, coverage, documents and consent.">
+  <link rel="canonical" href="https://alldatalabs.in/blog/alternative-data-due-diligence-checklist">
+  <meta property="og:title" content="Why hedge funds say no to your data, and how to be ready">
+  <meta property="og:description" content="Use this alternative data due diligence checklist to fix what a hedge fund will question first: company mapping, history, coverage, documents and consent.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alldatalabs.in/blog/alternative-data-due-diligence-checklist">
+  <meta property="og:image" content="https://alldatalabs.in/og-alternative-data-due-diligence-checklist.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alternative data due diligence: a vendor’s checklist">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../logo-dark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=edf7019008">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why hedge funds say no to your data, and how to be ready", "description": "Use this alternative data due diligence checklist to fix what a hedge fund will question first: company mapping, history, coverage, documents and consent.", "datePublished": "2027-01-01", "author": {"@type": "Organization", "name": "All Data Labs", "url": "https://alldatalabs.in/"}, "publisher": {"@type": "Organization", "name": "All Data Labs", "url": "https://alldatalabs.in/"}, "image": "https://alldatalabs.in/og-alternative-data-due-diligence-checklist.png", "mainEntityOfPage": "https://alldatalabs.in/blog/alternative-data-due-diligence-checklist"}</script>
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html">
+        <img class="logo-for-dark" src="../logo-dark.png" alt="" width="34" height="34">
+        <img class="logo-for-light" src="../logo-light.png" alt="" width="34" height="34">
+        <span>All Data Labs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../sera.html">SERA</a></li>
+        <li><a href="../data-readiness.html">Readiness Report <small>Soon</small></a></li>
+        <li><a href="../sera.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="bar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false">Light</button>
+        <a class="btn btn-small" href="../sera.html#request">Request access</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-panel" id="menu" aria-label="Menu" hidden>
+    <a href="../sera.html">SERA</a>
+    <a href="../data-readiness.html">Readiness Report <small>Soon</small></a>
+    <a href="../sera.html#pricing">Pricing</a>
+    <a class="panel-cta" href="../sera.html#request">Request access</a>
+  </nav>
+
+
+  <main id="top">
+    <article class="wrap post">
+      <p class="kicker"><a href="../blog.html">Blog</a></p>
+      <h1>Why hedge funds say no to your data, and how to be ready</h1>
+      <p class="lede">Some reasons for a no are out of your hands. These six aren’t. Work through them before the trial.</p>
+      <p class="byline">All Data Labs · <time datetime="2027-01-01">1 January 2027</time> · 3 min read</p>
+      <div class="prose">
+<p>Funds turn data down for many reasons, and they don’t always tell you which. Some you can’t control. Others are plain gaps that you can fix before anyone sees your file. This alternative data due diligence checklist covers those, and you can do all of it yourself.</p>
+<h2>The alternative data due diligence checklist</h2>
+<ol class="checklist"><li><strong>Company mapping:</strong> every name is tied to a listed company, or marked private, unclear or not found.</li><li><strong>Point-in-time history:</strong> every row shows when it first became available.</li><li><strong>Coverage:</strong> you have a table of panel size by month, with each jump explained.</li><li><strong>Data dictionary:</strong> every column is defined, including what a blank means.</li><li><strong>Source and consent:</strong> a due diligence questionnaire (DDQ) is filled in.</li><li><strong>People and price:</strong> one person answers questions, and the price range is agreed.</li></ol>
+<p>The rest of this page explains each one.</p>
+<h2>1. Can the fund tie your data to listed companies?</h2>
+<p>Funds trade companies, so your brands, shops or websites need to lead to tickers. Count how many of your names do. Then count again by sales or activity, because fifty small unmatched names may matter less than one large one.</p>
+<p>Our guide shows <a href="map-brand-names-to-stock-tickers.html">how to map brand names to stock tickers</a>, step by step.</p>
+<h2>2. Is your history point-in-time?</h2>
+<p>A fund tests your data by asking what it would have done with it in the past. That only works if the history shows what was known on each date. If you corrected last March’s numbers and kept only the corrected version, the test uses information nobody had in March.</p>
+<p>Give every row two dates: when the event happened, and when the row first became available. If your older data doesn’t have the second date, say so, and start recording it today. You can’t recreate it later.</p>
+<h2>3. What does your data cover, and does that change?</h2>
+<p>Write down the countries, sectors and companies you cover, and when each one starts. Then look at your panel, meaning the people, shops or devices the data comes from. If it doubled in one year, sales will seem to double too. Explain every jump before the buyer finds it.</p>
+<h2>4. Can they understand it without calling you?</h2>
+<p>Give your file to a colleague who has never seen it. Every question they ask is one a buyer will ask too. Your data dictionary should answer all of them: what each column means, its units, how often it updates, and what a blank means. A blank and a zero are different things.</p>
+<h2>5. Are you allowed to sell it?</h2>
+<p>The fund’s compliance team will want to know how you collected the data, whether people agreed to it, whether it contains personal details, and whether your own suppliers let you resell it. One unclear answer here can stop a deal that everyone else likes.</p>
+<p>FISD, an industry group for financial information, has a <a href="https://fisd.net/wp-content/uploads/2024/02/FISD-Alternative-Data-Council-Due-Diligence-Questionnaire-with-GenAI-Questions-022824.docx">free example DDQ for data providers</a>. Fill it in before anyone asks, and have a lawyer look at the answers you’re unsure about.</p>
+<h2>6. Who answers questions during the trial?</h2>
+<p>Questions will come up during an alternative data trial. Decide now who answers them, and how fast. Agree on a price range before it starts as well, so that nobody spends weeks testing something they can’t afford.</p>
+<p>Neudata, which sells services to data buyers and vendors, <a href="https://www.neudata.co/blog/turning-data-into-revenue-what-every-business-needs-to-know-before-they-start">makes similar points</a>. It says funds expect a completed questionnaire and schema documents, and that pricing, poor documentation and compliance questions are common reasons for deals to fail.</p>
+<h2>Will this get you the sale?</h2>
+<p>Not by itself. A fund may still find that your data doesn’t help it predict anything, or that it already has something similar. What the checklist does is remove the reasons that have nothing to do with how good your data is.</p>
+<h2>Where should you start?</h2>
+<p>If you only have a day, do the mapping and the questionnaire. If you have a week, add the data dictionary and the panel table. Start recording the “first available” date today, whatever else you do.</p>
+<p>We’re also building a <a href="../data-readiness.html">Data Readiness Report</a> that runs checks like these for you. It’s coming soon, and you can join the waitlist.</p>
+</div>
+      <aside class="post-next"><p>Start with the first item: turn your names into listed companies.</p><div class="actions"><a class="btn" href="../sera.html#request">Request access to SERA</a><a class="link" href="../sera.html#demo">See the demo</a></div></aside>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p><strong>All Data Labs</strong> · Get your data ready for investors.</p>
+      <p>We use what you send in a form only to reply to you, or to tell you when a product you asked about opens.</p>
+      <p><a href="../blog.html">Blog</a></p>
+      <p><a href="../privacy.html">Privacy</a></p>
+      <p><a href="mailto:info@alldatalabs.in">info@alldatalabs.in</a></p>
+      <p>© 2027</p>
+    </div>
+  </footer>
+
+  <script src="../site.js?v=a6201fd96b"></script>
+</body>
+</html>
